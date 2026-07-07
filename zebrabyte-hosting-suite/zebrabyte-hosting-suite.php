@@ -28,7 +28,14 @@ define( 'ZEBRABYTE_HS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 // Legacy constants for backwards compatibility with internal includes
 // Legacy alias removed
 // Legacy alias removed
-// Legacy alias removed
+
+// --------------------------------------------------------------------
+// GitHub Auto-Updater
+// Checks https://github.com/liviubucel/wordpress-plugin/releases for
+// new versions and exposes them through the standard WP update system.
+// --------------------------------------------------------------------
+require_once ZEBRABYTE_HS_PLUGIN_DIR . 'includes/class-zebrabyte-hs-github-updater.php';
+new ZebraByte_HS_GitHub_Updater( __FILE__, ZEBRABYTE_HS_VERSION );
 
 /**
  * The main plugin class

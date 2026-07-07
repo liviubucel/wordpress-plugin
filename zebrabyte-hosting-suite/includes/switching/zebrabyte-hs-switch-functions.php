@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * @param WC_Order|int $order
  * @return bool
  */
+if ( ! function_exists( 'zebrabyte_hs_order_contains_switch' ) ) {
 function zebrabyte_hs_order_contains_switch( $order ) {
 	if ( ! is_a( $order, 'WC_Abstract_Order' ) ) {
 		$order = wc_get_order( $order );
@@ -22,6 +23,7 @@ function zebrabyte_hs_order_contains_switch( $order ) {
 	}
 	return (bool) $order->get_meta( '_zebrabyte_hs_switch_subscription' );
 }
+}
 
 /**
  * Get subscriptions for a switch order.
@@ -29,6 +31,7 @@ function zebrabyte_hs_order_contains_switch( $order ) {
  * @param WC_Order|int $order
  * @return ZebraByte_HS_Subscription[]
  */
+if ( ! function_exists( 'zebrabyte_hs_get_subscriptions_for_switch_order' ) ) {
 function zebrabyte_hs_get_subscriptions_for_switch_order( $order ) {
 	$order_id = is_object( $order ) ? $order->get_id() : $order;
 	$order    = wc_get_order( $order_id );
@@ -49,6 +52,7 @@ function zebrabyte_hs_get_subscriptions_for_switch_order( $order ) {
 		}
 	}
 	return $subscriptions;
+}
 }
 
 /**
@@ -84,6 +88,7 @@ function zebrabyte_hs_get_switch_orders_for_subscription( $subscription_id ) {
  * @param WC_Product|int $product
  * @return bool
  */
+if ( ! function_exists( 'zebrabyte_hs_is_product_switchable_type' ) ) {
 function zebrabyte_hs_is_product_switchable_type( $product ) {
 	if ( ! is_object( $product ) ) {
 		$product = wc_get_product( $product );
@@ -100,6 +105,7 @@ function zebrabyte_hs_is_product_switchable_type( $product ) {
 
 	return 'yes' === $is_sub;
 }
+}
 
 /**
  * Check if the cart includes any switch items.
@@ -107,6 +113,7 @@ function zebrabyte_hs_is_product_switchable_type( $product ) {
  * @param string $item_action
  * @return array|false
  */
+if ( ! function_exists( 'zebrabyte_hs_cart_contains_switches' ) ) {
 function zebrabyte_hs_cart_contains_switches( $item_action = 'any' ) {
 	if ( ! WC()->cart ) {
 		return false;
@@ -127,6 +134,7 @@ function zebrabyte_hs_cart_contains_switches( $item_action = 'any' ) {
 	}
 
 	return $contains_switches;
+}
 }
 
 /**

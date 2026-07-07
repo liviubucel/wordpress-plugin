@@ -1,0 +1,302 @@
+﻿.zebrabyte-hs-menu-builder-wrap {
+  max-width: 800px;
+}
+
+.zebrabyte-hs-menu-builder-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: #f0f0f1;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+}
+
+.zebrabyte-hs-menu-builder-toolbar .dashicons {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-top: -2px;
+}
+
+.zebrabyte-hs-menu-save-status {
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.zebrabyte-hs-menu-builder-list {
+  margin-bottom: 20px;
+}
+
+.zebrabyte-hs-menu-item {
+  display: flex;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  padding: 12px;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.zebrabyte-hs-menu-item:hover {
+  border-color: #8c8f94;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.zebrabyte-hs-menu-item.zebrabyte-hs-menu-item-disabled {
+  opacity: 0.6;
+  background: #f6f7f7;
+}
+
+.zebrabyte-hs-menu-item-placeholder {
+  background: #f0f6fc;
+  border: 2px dashed #72aee6;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  height: 60px;
+}
+
+.zebrabyte-hs-menu-item-handle {
+  cursor: grab;
+  padding: 4px 8px 4px 0;
+  color: #8c8f94;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.zebrabyte-hs-menu-item-handle:active {
+  cursor: grabbing;
+}
+
+.zebrabyte-hs-menu-item-handle .dashicons {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.zebrabyte-hs-menu-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #f0f0f1;
+  border-radius: 6px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.zebrabyte-hs-menu-item-icon .dashicons {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: #50575e;
+}
+
+.zebrabyte-hs-menu-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.zebrabyte-hs-menu-item-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.zebrabyte-hs-menu-item-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #1d2327;
+}
+
+.zebrabyte-hs-menu-item-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.zebrabyte-hs-menu-item-builtin .zebrabyte-hs-menu-item-badge {
+  background: #f0f6fc;
+  color: #2271b1;
+}
+
+.zebrabyte-hs-menu-item-custom .zebrabyte-hs-menu-item-badge {
+  background: #fcf9e8;
+  color: #996800;
+}
+
+.zebrabyte-hs-delete-endpoint-btn {
+  margin-left: auto;
+  padding: 0 4px !important;
+  min-height: 28px;
+  border-color: transparent !important;
+  background: transparent !important;
+  color: #d63638 !important;
+}
+
+.zebrabyte-hs-delete-endpoint-btn:hover {
+  background: #fcf0f1 !important;
+}
+
+.zebrabyte-hs-delete-endpoint-btn .dashicons {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.zebrabyte-hs-menu-item-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zebrabyte-hs-menu-item-field {
+  flex: 1;
+  min-width: 140px;
+}
+
+.zebrabyte-hs-menu-item-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #50575e;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.zebrabyte-hs-menu-item-field input[type="text"],
+.zebrabyte-hs-menu-item-field select {
+  width: 100%;
+  font-size: 13px;
+}
+
+.zebrabyte-hs-menu-item-field-inline {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  flex: 2;
+  min-width: 280px;
+}
+
+.zebrabyte-hs-menu-item-field-inline > label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+.zebrabyte-hs-menu-item-field-inline > label input[type="checkbox"] {
+  margin: 0;
+}
+
+.zebrabyte-hs-menu-item-field-inline > label select {
+  width: auto;
+  font-size: 12px;
+}
+
+.zebrabyte-hs-menu-input-readonly {
+  background: #f0f0f1;
+  border: 1px solid #dcdcde;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #50575e;
+  cursor: not-allowed;
+}
+
+.zebrabyte-hs-menu-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #dcdcde;
+}
+
+.zebrabyte-hs-menu-save-status-bottom {
+  font-size: 12px;
+}
+
+.zebrabyte-hs-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zebrabyte-hs-modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.zebrabyte-hs-modal-content {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+  width: 480px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.zebrabyte-hs-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #dcdcde;
+}
+
+.zebrabyte-hs-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.zebrabyte-hs-modal-close {
+  cursor: pointer;
+  color: #8c8f94;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.zebrabyte-hs-modal-close:hover {
+  color: #d63638;
+}
+
+.zebrabyte-hs-modal-body {
+  padding: 24px;
+}
+
+.zebrabyte-hs-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px;
+  border-top: 1px solid #dcdcde;
+}

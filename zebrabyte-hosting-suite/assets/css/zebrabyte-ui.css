@@ -1,0 +1,117 @@
+﻿/* ==========================================================================
+   ZebraByte Hosting Suite — Premium Shadcn UI & The Hub Dashboard Aesthetics
+   ========================================================================== */
+:root {
+    --zbr-primary: #0f172a;
+    --zbr-accent: #3b82f6;
+    --zbr-accent-hover: #2563eb;
+    --zbr-bg: #f8fafc;
+    --zbr-card-bg: #ffffff;
+    --zbr-border: #e2e8f0;
+    --zbr-text: #1e293b;
+    --zbr-muted: #64748b;
+    --zbr-radius: 0.75rem;
+    --zbr-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --zbr-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* Card Enhancements (Shadcn UI style) */
+.zebrabyte-hs-stat-card,
+.zebrabyte-hs-hosting-card,
+.zebrabyte-hs-domain-card,
+.zebrabyte-hs-dashboard-container .card {
+    background: var(--zbr-card-bg) !important;
+    border: 1px solid var(--zbr-border) !important;
+    border-radius: var(--zbr-radius) !important;
+    box-shadow: var(--zbr-shadow) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    padding: 1.5rem !important;
+}
+
+.zebrabyte-hs-stat-card:hover,
+.zebrabyte-hs-hosting-card:hover,
+.zebrabyte-hs-domain-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--zbr-shadow-hover) !important;
+    border-color: #cbd5e1 !important;
+}
+
+/* Button Enhancements (Shadcn UI Buttons) */
+.zebrabyte-hs-button-primary,
+#zebrabyte-hs-cpanel-login-btn,
+.zebrabyte-hs-button-primary input[type="submit"],
+button.zebrabyte-hs-button {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    border-radius: 0.5rem !important;
+    font-weight: 500 !important;
+    padding: 0.625rem 1.25rem !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    transition: background-color 0.2s ease, transform 0.1s ease !important;
+    border: 1px solid transparent !important;
+    cursor: pointer !important;
+}
+
+.zebrabyte-hs-button-primary:hover,
+#zebrabyte-hs-cpanel-login-btn:hover,
+button.zebrabyte-hs-button:hover {
+    background-color: #1e293b !important;
+    transform: scale(1.01) !important;
+}
+
+.zebrabyte-hs-button-secondary {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid var(--zbr-border) !important;
+    border-radius: 0.5rem !important;
+    font-weight: 500 !important;
+    padding: 0.625rem 1.25rem !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.zebrabyte-hs-button-secondary:hover {
+    background-color: #f1f5f9 !important;
+}
+
+/* Badges (Shadcn Badge style) */
+.zebrabyte-hs-badge,
+.zebrabyte-hs-status-badge {
+    border-radius: 9999px !important;
+    padding: 0.25rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.025em !important;
+    text-transform: uppercase !important;
+}
+
+/* Section Titles */
+.zebrabyte-hs-section-title {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: var(--zbr-primary) !important;
+    letter-spacing: -0.025em !important;
+    margin-bottom: 1.25rem !important;
+}
+
+/* Table Enhancements */
+.zebrabyte-hs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+.zebrabyte-hs-table th {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--zbr-border);
+}
+.zebrabyte-hs-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--zbr-text);
+    font-size: 0.875rem;
+}

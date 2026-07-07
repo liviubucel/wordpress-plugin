@@ -1,0 +1,210 @@
+﻿/* Admin Wizard Styles for ZebraByte Cloud Hosting Solution */
+.zebrabyte-hs-wizard-wrap {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.zebrabyte-hs-wizard-header {
+    background: #2271b1;
+    color: #fff;
+    padding: 30px;
+    text-align: center;
+}
+
+.zebrabyte-hs-wizard-header h1 {
+    color: #fff;
+    margin: 0 0 10px;
+    font-size: 24px;
+}
+
+.zebrabyte-hs-wizard-header p {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+.zebrabyte-hs-wizard-nav {
+    display: flex;
+    background: #f0f0f1;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.zebrabyte-hs-wizard-step-link {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    color: #646970;
+    font-weight: 600;
+    cursor: default; /* Disable clicking on steps directly for now */
+    border-bottom: 3px solid transparent;
+}
+
+.zebrabyte-hs-wizard-step-link.active {
+    color: #2271b1;
+    border-bottom-color: #2271b1;
+    background: #fff;
+}
+
+.zebrabyte-hs-wizard-step-link.completed {
+    color: #135e96;
+}
+
+.zebrabyte-hs-wizard-content {
+    padding: 40px;
+}
+
+.zebrabyte-hs-wizard-step {
+    display: none;
+}
+
+.zebrabyte-hs-wizard-step.active {
+    display: block;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.zebrabyte-hs-wizard-step h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #1d2327;
+}
+
+.zebrabyte-hs-wizard-form-group {
+    margin-bottom: 20px;
+}
+
+.zebrabyte-hs-wizard-form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1d2327;
+}
+
+.zebrabyte-hs-wizard-form-group input[type="text"],
+.zebrabyte-hs-wizard-form-group input[type="password"],
+.zebrabyte-hs-wizard-form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.zebrabyte-hs-wizard-form-group input:focus,
+.zebrabyte-hs-wizard-form-group select:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: none;
+}
+
+.zebrabyte-hs-wizard-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid #dcdcde;
+}
+
+.zebrabyte-hs-wizard-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.zebrabyte-hs-wizard-btn-primary {
+    background: #2271b1;
+    color: #fff;
+    border-color: #2271b1;
+}
+
+.zebrabyte-hs-wizard-btn-primary:hover {
+    background: #135e96;
+    border-color: #135e96;
+    color: #fff;
+}
+
+.zebrabyte-hs-wizard-btn-secondary {
+    background: #f6f7f7;
+    color: #2271b1;
+    border-color: #2271b1;
+}
+
+.zebrabyte-hs-wizard-btn-secondary:hover {
+    background: #f0f0f1;
+    color: #135e96;
+}
+
+.zebrabyte-hs-wizard-notice {
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.zebrabyte-hs-wizard-notice.error {
+    background: #fcf0f1;
+    color: #d63638;
+    border-left: 4px solid #d63638;
+    display: block;
+}
+
+.zebrabyte-hs-wizard-notice.success {
+    background: #f0f6fc;
+    color: #007017;
+    border-left: 4px solid #007017;
+    display: block;
+}
+
+/* Loader */
+.zebrabyte-hs-loader {
+    display: none;
+    margin-left: 10px;
+    border: 3px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 3px solid #2271b1;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    vertical-align: middle;
+}
+
+.zebrabyte-hs-wizard-packages {
+    margin-top: 20px;
+    background: #f0f6fc;
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #c3d9ed;
+}
+
+.zebrabyte-hs-wizard-packages h4 {
+    margin-top: 0;
+    color: #007017;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Confetti */
+.zebrabyte-hs-wizard-success-icon {
+    font-size: 60px;
+    color: #007017;
+    text-align: center;
+    margin-bottom: 20px;
+}

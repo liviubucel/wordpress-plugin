@@ -1,0 +1,299 @@
+﻿/* DNS Editor with Material Design - Unique Selectors */
+.zebrabyte-hs-dns-editor-container {
+  font-family: Inter, "Noto Sans", sans-serif !important;
+  max-width: 1140px !important;
+  margin: 0 auto !important;
+  padding: 30px !important;
+  color: #111518 !important;
+}
+
+.zebrabyte-hs-dns-editor-card {
+  background-color: #fff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  padding: 32px !important;
+  margin-bottom: 24px !important;
+  border: 1px solid #dbe1e6 !important;
+}
+
+.zebrabyte-hs-dns-editor-title {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #111518 !important;
+  margin-bottom: 24px !important;
+  margin-top: 0 !important;
+}
+
+.zebrabyte-hs-dns-editor-subtitle {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #111518 !important;
+  margin-bottom: 16px !important;
+  margin-top: 0 !important;
+}
+
+/* Nameservers List */
+.zebrabyte-hs-dns-editor-nameservers {
+  margin: 0 0 24px 0 !important;
+  padding: 0 !important;
+  list-style-type: none !important;
+}
+
+.zebrabyte-hs-dns-editor-nameservers li {
+  padding: 12px 16px !important;
+  background-color: #f8f9fa !important;
+  border-radius: 8px !important;
+  margin-bottom: 8px !important;
+  font-size: 15px !important;
+  display: flex !important;
+  align-items: center !important;
+  border: 1px solid #dbe1e6 !important;
+}
+
+/* Buttons */
+.zebrabyte-hs-dns-editor-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 120px !important;
+  padding: 10px 16px !important;
+  font-weight: 500 !important;
+  font-size: 15px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-transform: none !important;
+  line-height: 1.5 !important;
+}
+
+.zebrabyte-hs-dns-editor-btn-primary {
+  background-color: #111518 !important;
+  color: #fff !important;
+}
+
+.zebrabyte-hs-dns-editor-btn-primary:hover {
+  background-color: #2c3136 !important;
+  transform: translateY(-1px) !important;
+}
+
+.zebrabyte-hs-dns-editor-btn-secondary {
+  background-color: #f0f2f5 !important;
+  color: #111518 !important;
+}
+
+.zebrabyte-hs-dns-editor-btn-secondary:hover {
+  background-color: #e5e8ec !important;
+}
+
+.zebrabyte-hs-dns-editor-btn-danger {
+  background-color: #f0f2f5 !important;
+  color: #e53935 !important;
+}
+
+.zebrabyte-hs-dns-editor-btn-danger:hover {
+  background-color: #ffeaea !important;
+}
+
+/* Add space below the Add New Record button */
+#add-record {
+  margin-bottom: 24px !important;
+}
+
+/* DNS Records Table */
+.zebrabyte-hs-dns-editor-table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin-bottom: 24px !important;
+  border: none !important;
+}
+
+.zebrabyte-hs-dns-editor-table th {
+  text-align: left !important;
+  padding: 16px !important;
+  font-weight: 600 !important;
+  color: #111518 !important;
+  background-color: #f8f9fa !important;
+  border-bottom: 1px solid #dbe1e6 !important;
+  font-size: 14px !important;
+}
+
+.zebrabyte-hs-dns-editor-table th:first-child {
+  border-top-left-radius: 8px !important;
+}
+
+.zebrabyte-hs-dns-editor-table th:last-child {
+  border-top-right-radius: 8px !important;
+}
+
+.zebrabyte-hs-dns-editor-table tr:last-child td:first-child {
+  border-bottom-left-radius: 8px !important;
+}
+
+.zebrabyte-hs-dns-editor-table tr:last-child td:last-child {
+  border-bottom-right-radius: 8px !important;
+}
+
+.zebrabyte-hs-dns-editor-table td {
+  padding: 16px !important;
+  border-bottom: 1px solid #dbe1e6 !important;
+  font-size: 15px !important;
+  color: #111518 !important;
+}
+
+.zebrabyte-hs-dns-editor-table tr:last-child td {
+  border-bottom: none !important;
+}
+
+.zebrabyte-hs-dns-editor-table tr:hover {
+  background-color: #f8f9fa !important;
+}
+
+.zebrabyte-hs-dns-editor-actions {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+/* Forms */
+.zebrabyte-hs-dns-editor-form {
+  padding: 24px !important;
+  background-color: #f8f9fa !important;
+  border-radius: 8px !important;
+  margin-bottom: 24px !important;
+  border: 1px solid #dbe1e6 !important;
+}
+
+.zebrabyte-hs-dns-editor-form-group {
+  margin-bottom: 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.zebrabyte-hs-dns-editor-form-group label {
+  margin-bottom: 8px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  color: #111518 !important;
+}
+
+.zebrabyte-hs-dns-editor-form-control {
+  padding: 12px 16px !important;
+  border: 1px solid #dbe1e6 !important;
+  border-radius: 8px !important;
+  font-size: 15px !important;
+  background-color: #fff !important;
+  color: #111518 !important;
+  width: 100% !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05) !important;
+}
+
+.zebrabyte-hs-dns-editor-form-control:focus {
+  outline: none !important;
+  border-color: #111518 !important;
+  box-shadow: 0 0 0 3px rgba(17, 21, 24, 0.1) !important;
+}
+
+.zebrabyte-hs-dns-editor-form-actions {
+  display: flex !important;
+  gap: 12px !important;
+  margin-top: 24px !important;
+}
+
+/* Notification */
+.zebrabyte-hs-dns-editor-notification {
+  padding: 16px !important;
+  border-radius: 8px !important;
+  margin-bottom: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  font-size: 15px !important;
+}
+
+.zebrabyte-hs-dns-editor-notification-success {
+  background-color: #e6f4ea !important;
+  color: #28a745 !important;
+  border-left: 4px solid #28a745 !important;
+}
+
+.zebrabyte-hs-dns-editor-notification-error {
+  background-color: #fdecea !important;
+  color: #dc3545 !important;
+  border-left: 4px solid #dc3545 !important;
+}
+
+/* Loading indicator */
+.zebrabyte-hs-dns-editor-loading {
+  display: inline-block !important;
+  width: 20px !important;
+  height: 20px !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 50% !important;
+  border-top-color: #ffffff !important;
+  animation: zebrabyte-hs-dns-editor-spin 0.8s linear infinite !important;
+  margin-left: 8px !important;
+}
+
+/* Dark background spinner (for primary buttons) */
+.zebrabyte-hs-dns-editor-btn-primary .zebrabyte-hs-dns-editor-loading {
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  border-top-color: #ffffff !important;
+}
+
+/* Light background spinner (for secondary buttons) */
+.zebrabyte-hs-dns-editor-btn-secondary .zebrabyte-hs-dns-editor-loading,
+.zebrabyte-hs-dns-editor-btn-danger .zebrabyte-hs-dns-editor-loading {
+  border: 2px solid rgba(17, 21, 24, 0.1) !important;
+  border-top-color: #111518 !important;
+}
+
+@keyframes zebrabyte-hs-dns-editor-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 767px) {
+  .zebrabyte-hs-dns-editor-table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+  
+  .zebrabyte-hs-dns-editor-form-actions {
+    flex-direction: column !important;
+  }
+  
+  .zebrabyte-hs-dns-editor-btn {
+    width: 100% !important;
+  }
+}
+
+/* Utility classes */
+.zebrabyte-hs-dns-editor-hidden {
+  display: none !important;
+}
+
+.zebrabyte-hs-dns-editor-mb-4 {
+  margin-bottom: 24px !important;
+}
+
+.zebrabyte-hs-dns-editor-mt-4 {
+  margin-top: 24px !important;
+}
+
+.zebrabyte-hs-dns-editor-text-center {
+  text-align: center !important;
+}
+
+/* Specific style for MX preference field - ensure it's hidden by default */
+#mx-pref-group {
+  display: none !important;
+}
+
+/* Only show MX pref when explicitly set to flex */
+#mx-pref-group[style*="display: flex"] {
+  display: flex !important;
+} 

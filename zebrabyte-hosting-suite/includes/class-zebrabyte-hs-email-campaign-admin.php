@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * ZebraByte Cloud Email Campaign Admin
  *

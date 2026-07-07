@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * ZebraByte Cloud Import/Export Admin Page
  *

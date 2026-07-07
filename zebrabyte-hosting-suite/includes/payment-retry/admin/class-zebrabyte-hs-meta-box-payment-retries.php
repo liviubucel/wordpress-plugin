@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Automatic Failed Payment Retries Meta Box
  *

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Retry migration class.
  *

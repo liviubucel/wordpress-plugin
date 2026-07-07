@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Subscription Line Item (product) Switched
  *

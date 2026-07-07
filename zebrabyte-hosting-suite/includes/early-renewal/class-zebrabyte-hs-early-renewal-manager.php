@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Subscription Early Renewal Manager Class
  *

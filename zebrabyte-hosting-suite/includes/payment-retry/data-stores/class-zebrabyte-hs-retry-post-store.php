@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Store retry details in the WordPress posts table as a custom post type
  *

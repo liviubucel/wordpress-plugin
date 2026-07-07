@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Create settings and add meta boxes relating to retries
  *

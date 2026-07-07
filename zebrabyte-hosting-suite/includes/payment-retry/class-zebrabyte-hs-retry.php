@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * An instance of a failed payment retry.
  *

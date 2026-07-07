@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Customer completed subscription change email (plain text)
  *

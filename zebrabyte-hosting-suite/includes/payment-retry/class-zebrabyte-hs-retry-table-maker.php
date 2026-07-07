@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Class that handles our retries custom tables creation.
  *

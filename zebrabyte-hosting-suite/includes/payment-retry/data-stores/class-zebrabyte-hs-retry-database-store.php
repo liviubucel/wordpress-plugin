@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Store retry details in the WordPress custom table.
  *

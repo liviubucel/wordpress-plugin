@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Pay for order form displayed after a customer has clicked the "Change Payment method" button
  * next to a subscription on their My Account page.

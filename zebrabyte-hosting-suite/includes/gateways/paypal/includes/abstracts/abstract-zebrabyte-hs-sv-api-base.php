@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * PayPal API Base Class
  *

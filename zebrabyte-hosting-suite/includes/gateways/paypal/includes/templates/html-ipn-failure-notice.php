@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Template for admin notice reporting fatal errors during PayPal IPN processing.
  *

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Backup Manager for ZebraByte Cloud Hosting Solution
  *

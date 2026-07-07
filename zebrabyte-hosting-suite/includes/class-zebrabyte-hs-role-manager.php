@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Role Manager for ZebraByte Cloud Hosting Solution
  *

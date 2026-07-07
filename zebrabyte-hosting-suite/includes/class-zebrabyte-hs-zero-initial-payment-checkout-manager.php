@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * A class for managing the zero initial payment feature requiring payment.
  *

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Make it possible for customers to change the payment gateway used for an existing subscription.
  *

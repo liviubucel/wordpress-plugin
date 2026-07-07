@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * ZebraByte Cloud Hosting Solution PayPal Standard IPN Handler
  *

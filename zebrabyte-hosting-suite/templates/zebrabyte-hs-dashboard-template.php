@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Template Name: ZebraByte Cloud Dashboard Canvas
  * Description: An isolated canvas template for the ZebraByte Cloud Dashboard that prevents theme CSS overrides.

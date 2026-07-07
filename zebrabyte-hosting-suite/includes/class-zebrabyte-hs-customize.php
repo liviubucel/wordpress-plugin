@@ -1,6 +1,4 @@
-﻿<?php
-declare(strict_types=1);
-
+<?php
 defined( 'ABSPATH' ) || exit;
 
 class ZebraByte_HS_Customize {

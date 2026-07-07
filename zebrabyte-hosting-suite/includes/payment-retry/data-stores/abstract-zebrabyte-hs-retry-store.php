@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * An interface for creating a store for retry details.
  *

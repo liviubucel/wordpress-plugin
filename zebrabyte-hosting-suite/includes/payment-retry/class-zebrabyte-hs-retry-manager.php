@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Manage the process of retrying a failed renewal payment that previously failed.
  *

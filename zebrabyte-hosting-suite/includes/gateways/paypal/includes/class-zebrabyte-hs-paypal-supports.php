@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * ZebraByte Cloud Hosting Solution PayPal Subscription Support Class.
  *

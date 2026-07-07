@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * DNS Editor functionality
  *

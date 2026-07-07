@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Implement renewing to a subscription via the cart.
  *

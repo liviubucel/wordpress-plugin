@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Subscriptions Admin Report - Subscriptions by customer
  *

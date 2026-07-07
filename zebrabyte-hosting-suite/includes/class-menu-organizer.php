@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Menu Organizer for Hosting Solution
  *

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Subscription Fee Item Pending Switch
  *

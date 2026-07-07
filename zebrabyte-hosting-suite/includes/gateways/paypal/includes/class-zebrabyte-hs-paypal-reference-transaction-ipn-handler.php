@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * ZebraByte Cloud Hosting Solution Handles responses from PayPal IPN for Reference Transactions
  *

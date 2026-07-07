@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Reports Admin
  *

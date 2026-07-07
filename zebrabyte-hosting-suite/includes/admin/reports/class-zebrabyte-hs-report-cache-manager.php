@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Subscriptions Report Cache Manager
  *

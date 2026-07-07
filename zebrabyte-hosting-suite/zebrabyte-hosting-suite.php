@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Plugin Name: ZebraByte Cloud Suite — Complete Hosting & Subscriptions for WooCommerce
  * Description: A complete cloud hosting and domain business solution for WordPress and WooCommerce powered by ZebraByte. Includes built-in recurring subscription billing, client portal, automated autoscaling cloud provisioning, and single sign-on.

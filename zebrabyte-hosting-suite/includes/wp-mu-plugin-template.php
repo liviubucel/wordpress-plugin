@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Plugin Name: ZebraByte Cloud Hardened Security
  * Description: Upload security, PHP injection protection (MU Plugin)

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Setup the rules for retrying failed automatic renewal payments and provide methods for working with them.
  *

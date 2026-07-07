@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 class ZebraByte_HS_WHM_API {
     private $username;
     private $token;

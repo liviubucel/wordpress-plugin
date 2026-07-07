@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * A class to make it possible to switch between different subscriptions (i.e. upgrade/downgrade a subscription)
  *

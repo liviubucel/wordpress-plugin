@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Admin new switch order email
  *

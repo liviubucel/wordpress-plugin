@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Display the automatic failed payment retires for an order
  *

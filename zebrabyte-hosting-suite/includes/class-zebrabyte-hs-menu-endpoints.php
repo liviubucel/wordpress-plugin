@@ -1,11 +1,9 @@
-﻿<?php
+<?php
 /**
  * ZebraByte Cloud Custom Menu Endpoints
  *
  * @package Hosting_Solution
  */
-
-declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 

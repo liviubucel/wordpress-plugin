@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Manage the emails sent as part of the retry process
  *

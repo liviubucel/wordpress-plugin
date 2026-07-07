@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Review Collector for ZebraByte Cloud Hosting Solution
  *

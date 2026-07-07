@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Hybrid wrapper around post and database store.
  *

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * ZebraByte Cloud Hosting Solution PayPal Reference Transaction API Do Reference Transaction Response Class
  *

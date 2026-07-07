@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Line Item Pending Switch
  *

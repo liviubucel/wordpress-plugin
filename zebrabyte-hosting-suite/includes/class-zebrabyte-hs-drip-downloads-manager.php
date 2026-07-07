@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * A class for managing the drip downloads feature.
  *

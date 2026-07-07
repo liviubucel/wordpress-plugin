@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Onboarding Wizard for ZebraByte Cloud Hosting Solution
  *

@@ -45,10 +45,10 @@ class ZebraByte_HS_Menu_Organizer {
         // Remove default post type menu items we'll be reorganizing
         $this->remove_default_menus();
 
-        // Add main parent menu "SKYHS"
+        // Add main parent menu "ZEBRABYTE_HS"
         add_menu_page(
-            __( 'SKYHS', 'zebrabyte-hosting-suite' ),
-            __( 'SKYHS', 'zebrabyte-hosting-suite' ),
+            __( 'ZEBRABYTE_HS', 'zebrabyte-hosting-suite' ),
+            __( 'ZEBRABYTE_HS', 'zebrabyte-hosting-suite' ),
             'zebrabyte_hs_view_dashboard',
             'zebrabyte-hs-dashboard',
             array( $this, 'render_dashboard' ),
@@ -175,7 +175,7 @@ class ZebraByte_HS_Menu_Organizer {
             array( ZebraByte_HS_Customize::instance(), 'render_page' )
         );
 
-        // Add SKYHS Settings submenu
+        // Add ZEBRABYTE_HS Settings submenu
         add_submenu_page(
             'zebrabyte-hs-dashboard',
             __( 'Skyhs Settings', 'zebrabyte-hosting-suite' ),
@@ -226,8 +226,8 @@ class ZebraByte_HS_Menu_Organizer {
         
         ?>
         <div class="wrap zebrabyte-hs-admin-dashboard">
-            <h1><?php echo esc_html__('SKYHS Dashboard', 'zebrabyte-hosting-suite'); ?></h1>
-            <p><?php echo esc_html__('Welcome to the SKYHS Hosting Solution dashboard. Here is a quick overview of your hosting environment.', 'zebrabyte-hosting-suite'); ?></p>
+            <h1><?php echo esc_html__('ZEBRABYTE_HS Dashboard', 'zebrabyte-hosting-suite'); ?></h1>
+            <p><?php echo esc_html__('Welcome to the ZEBRABYTE_HS Hosting Solution dashboard. Here is a quick overview of your hosting environment.', 'zebrabyte-hosting-suite'); ?></p>
             
             <div class="zebrabyte-hs-dashboard-widgets" style="display: flex; gap: 20px; margin-top: 30px; flex-wrap: wrap;">
                 
@@ -273,7 +273,7 @@ class ZebraByte_HS_Menu_Organizer {
     }
 
     /**
-     * Render SKYHS settings page (incorporates test mode settings)
+     * Render ZEBRABYTE_HS settings page (incorporates test mode settings)
      */
     public function render_zebrabyte_hs_settings() {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended

@@ -32,23 +32,23 @@ class ZebraByte_HS_Review_Collector {
         }
 
         // List of ZebraByte Cloud related screens
-        $skyhs_screens = array(
+        $zebrabyte_hs_screens = array(
             'toplevel_page_zebrabyte-hs-dashboard',
-            'skyhs_page_zebrabyte-hs-servers',
-            'skyhs_page_zebrabyte-hs-products',
+            'zebrabyte_hs_page_zebrabyte-hs-servers',
+            'zebrabyte_hs_page_zebrabyte-hs-products',
             'edit-zebrabyte_hs_hosting',
             'zebrabyte_hs_hosting',
             'edit-zebrabyte_hs_domain',
             'zebrabyte_hs_domain',
-            'skyhs_page_zebrabyte-hs-subscriptions',
-            'skyhs_page_zebrabyte-hs-domain-registration',
-            'skyhs_page_zebrabyte-hs-enom-settings',
-            'skyhs_page_zebrabyte-hs-settings',
-            'skyhs_page_zebrabyte-hs-import-export',
-            'skyhs_page_zebrabyte-hs-setup',
+            'zebrabyte_hs_page_zebrabyte-hs-subscriptions',
+            'zebrabyte_hs_page_zebrabyte-hs-domain-registration',
+            'zebrabyte_hs_page_zebrabyte-hs-enom-settings',
+            'zebrabyte_hs_page_zebrabyte-hs-settings',
+            'zebrabyte_hs_page_zebrabyte-hs-import-export',
+            'zebrabyte_hs_page_zebrabyte-hs-setup',
         );
 
-        if ( in_array( $screen->id, $skyhs_screens, true ) ) {
+        if ( in_array( $screen->id, $zebrabyte_hs_screens, true ) ) {
             $review_url = 'https://wordpress.org/support/plugin/zebrabyte-hosting-suite/reviews/#new-post';
             $footer_text = sprintf(
                 /* translators: %s: review link */

@@ -13,9 +13,9 @@
  */
 
 // Custom error handler to capture fatal errors
-$skyhs_errors = array();
-set_error_handler( function( $errno, $errstr, $errfile, $errline ) use ( &$skyhs_errors ) {
-    $skyhs_errors[] = "PHP Error [{$errno}]: {$errstr} in {$errfile}:{$errline}";
+$zebrabyte_hs_errors = array();
+set_error_handler( function( $errno, $errstr, $errfile, $errline ) use ( &$zebrabyte_hs_errors ) {
+    $zebrabyte_hs_errors[] = "PHP Error [{$errno}]: {$errstr} in {$errfile}:{$errline}";
     return false; // Let PHP handle it too
 } );
 
@@ -28,7 +28,7 @@ set_error_handler( function( $errno, $errstr, $errfile, $errline ) use ( &$skyhs
 $required = array( 'db_name', 'db_user', 'db_pass', 'site_title', 'admin_user', 'admin_pass', 'admin_email' );
 $missing  = array();
 foreach ( $required as $key ) {
-    if ( empty( $_POST[ $key ] ) && empty( $GLOBALS[ 'SKYHS_' . strtoupper( $key ) ] ) ) {
+    if ( empty( $_POST[ $key ] ) && empty( $GLOBALS[ 'ZEBRABYTE_HS_' . strtoupper( $key ) ] ) ) {
         $missing[] = $key;
     }
 }
@@ -39,18 +39,18 @@ if ( ! empty( $missing ) ) {
 }
 
 // Resolve parameter from POST or global
-function skyhs_get_param( $key ) {
-    return ! empty( $_POST[ $key ] ) ? $_POST[ $key ] : ( $GLOBALS[ 'SKYHS_' . strtoupper( $key ) ] ?? '' );
+function zebrabyte_hs_get_param( $key ) {
+    return ! empty( $_POST[ $key ] ) ? $_POST[ $key ] : ( $GLOBALS[ 'ZEBRABYTE_HS_' . strtoupper( $key ) ] ?? '' );
 }
 
-$db_name     = skyhs_get_param( 'db_name' );
-$db_user     = skyhs_get_param( 'db_user' );
-$db_pass     = skyhs_get_param( 'db_pass' );
+$db_name     = zebrabyte_hs_get_param( 'db_name' );
+$db_user     = zebrabyte_hs_get_param( 'db_user' );
+$db_pass     = zebrabyte_hs_get_param( 'db_pass' );
 $db_host     = 'localhost';
-$site_title  = skyhs_get_param( 'site_title' );
-$admin_user  = skyhs_get_param( 'admin_user' );
-$admin_pass  = skyhs_get_param( 'admin_pass' );
-$admin_email = skyhs_get_param( 'admin_email' );
+$site_title  = zebrabyte_hs_get_param( 'site_title' );
+$admin_user  = zebrabyte_hs_get_param( 'admin_user' );
+$admin_pass  = zebrabyte_hs_get_param( 'admin_pass' );
+$admin_email = zebrabyte_hs_get_param( 'admin_email' );
 
 // Target install directory (injected by the plugin)
 $target_dir = isset( $target_install_dir ) ? $target_install_dir : __DIR__;
@@ -204,13 +204,13 @@ if ( $salt_content ) {
 }
 
 // Add WP_HOME and WP_SITEURL — use passed site_url or fall back to HTTP_HOST
-$site_url = skyhs_get_param( 'site_url' );
+$site_url = zebrabyte_hs_get_param( 'site_url' );
 if ( empty( $site_url ) ) {
     $site_url = ( isset( $_SERVER['HTTPS'] ) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http' ) . '://' . $_SERVER['HTTP_HOST'];
 }
 
 // Use per-plan memory limit (injected by plugin)
-$memory_limit = isset( $skyhs_memory_limit ) ? $skyhs_memory_limit : '64M';
+$memory_limit = isset( $zebrabyte_hs_memory_limit ) ? $zebrabyte_hs_memory_limit : '64M';
 $max_memory   = max( 128, (int) $memory_limit ) . 'M';
 
 $wp_config = preg_replace(
@@ -243,7 +243,7 @@ if ( ! file_exists( $wp_load_path ) ) {
 
 // Override wp_die to prevent WordPress from outputting HTML error pages
 // that mask the actual error message
-function skyhs_wp_die_handler( $message, $title = '', $args = array() ) {
+function zebrabyte_hs_wp_die_handler( $message, $title = '', $args = array() ) {
     if ( is_wp_error( $message ) ) {
         $message = $message->get_error_message();
     }
@@ -286,7 +286,7 @@ try {
 
     // Override wp_die handler after WP is loaded
     add_filter( 'wp_die_handler', function() {
-        return 'skyhs_wp_die_handler';
+        return 'zebrabyte_hs_wp_die_handler';
     } );
 
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -376,7 +376,7 @@ try {
 
     // Add ZebraByte Cloud Security rules to root .htaccess
     $htaccess_path = $target_dir . '/.htaccess';
-    $skyhs_security_rules = <<<'HTACCESS'
+    $zebrabyte_hs_security_rules = <<<'HTACCESS'
 
 # BEGIN ZebraByte Cloud Security
 <IfModule mod_rewrite.c>
@@ -423,10 +423,10 @@ HTACCESS;
     if ( file_exists( $htaccess_path ) ) {
         $current_htaccess = file_get_contents( $htaccess_path );
         if ( strpos( $current_htaccess, '# BEGIN ZebraByte Cloud Security' ) === false ) {
-            file_put_contents( $htaccess_path, $skyhs_security_rules . "\n\n" . $current_htaccess );
+            file_put_contents( $htaccess_path, $zebrabyte_hs_security_rules . "\n\n" . $current_htaccess );
         }
     } else {
-        file_put_contents( $htaccess_path, $skyhs_security_rules . "\n\n# BEGIN WordPress\n# END WordPress\n" );
+        file_put_contents( $htaccess_path, $zebrabyte_hs_security_rules . "\n\n# BEGIN WordPress\n# END WordPress\n" );
     }
 
     ob_end_clean();
@@ -461,11 +461,11 @@ foreach ( array( '/wp-config-sample.php', '/readme.html', '/license.txt' ) as $r
 
 // 7. Self-delete this script
 $self = __FILE__;
-register_shutdown_function( function() use ( $self, &$skyhs_errors ) {
+register_shutdown_function( function() use ( $self, &$zebrabyte_hs_errors ) {
     // If the HTTP response is 500, append any collected PHP errors/warnings
     $code = http_response_code();
-    if ( $code >= 400 && ! empty( $skyhs_errors ) ) {
-        echo "\n\nPHP Errors/Warnings collected:\n" . implode( "\n", $skyhs_errors );
+    if ( $code >= 400 && ! empty( $zebrabyte_hs_errors ) ) {
+        echo "\n\nPHP Errors/Warnings collected:\n" . implode( "\n", $zebrabyte_hs_errors );
     }
 
     if ( file_exists( $self ) ) {

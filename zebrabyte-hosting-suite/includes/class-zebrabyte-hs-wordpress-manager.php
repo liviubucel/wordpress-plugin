@@ -285,12 +285,12 @@ class ZebraByte_HS_WordPress_Manager {
         // Inject storage and memory limits
         $script_content = str_replace(
             '// --- STORAGE_PLACEHOLDER ---',
-            "\$skyhs_storage_mb = {$storage_mb};",
+            "\$zebrabyte_hs_storage_mb = {$storage_mb};",
             $script_content
         );
         $script_content = str_replace(
             '// --- MEMORY_PLACEHOLDER ---',
-            "\$skyhs_memory_limit = '{$memory_limit}';",
+            "\$zebrabyte_hs_memory_limit = '{$memory_limit}';",
             $script_content
         );
 

@@ -232,7 +232,7 @@ class ZebraByte_HS_Report_Subscription_Payment_Retry extends WC_Admin_Report {
 		$timeformat = ( $this->chart_groupby == 'day' ? '%d %b' : '%b' );
 
 		?>
-		<div id="skyhs_hosting_solution_payment_retry_chart" class="chart-container">
+		<div id="zebrabyte_hs_hosting_solution_payment_retry_chart" class="chart-container">
 			<div class="chart-placeholder main"></div>
 		</div>
 		<script type="text/javascript">

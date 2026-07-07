@@ -74,9 +74,9 @@ class ZebraByte_HS_Switch_Totals_Calculator {
 	 * @since 2.6.0
 	 */
 	protected function load_settings() {
-		$this->apportion_recurring_price = get_option( 'skyhshoso' . '_apportion_recurring_price', 'no' );
-		$this->apportion_sign_up_fee     = get_option( 'skyhshoso' . '_apportion_sign_up_fee', 'no' );
-		$this->apportion_length          = get_option( 'skyhshoso' . '_apportion_length', 'no' );
+		$this->apportion_recurring_price = get_option( 'zebrabyte_hs' . '_apportion_recurring_price', 'no' );
+		$this->apportion_sign_up_fee     = get_option( 'zebrabyte_hs' . '_apportion_sign_up_fee', 'no' );
+		$this->apportion_length          = get_option( 'zebrabyte_hs' . '_apportion_length', 'no' );
 		$this->prices_include_tax        = 'yes' === get_option( 'woocommerce_prices_include_tax' );
 	}
 

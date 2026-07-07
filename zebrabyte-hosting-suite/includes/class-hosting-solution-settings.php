@@ -84,7 +84,7 @@ class ZebraByte_HS_Settings {
         );
         register_setting(
             'zebrabyte_hs_settings_billing',
-            'skyhs_hosting_solution_enable_early_renewal',
+            'zebrabyte_hs_hosting_solution_enable_early_renewal',
             array( 'sanitize_callback' => 'sanitize_text_field' )
         );
         register_setting(
@@ -391,8 +391,8 @@ class ZebraByte_HS_Settings {
             <div class="zebrabyte-hs-wizard-form-group">
                 <label><?php esc_html_e( 'Early Renewal', 'zebrabyte-hosting-suite' ); ?></label>
                 <label style="font-weight:400;">
-                    <input type="hidden" name="skyhs_hosting_solution_enable_early_renewal" value="no">
-                    <input type="checkbox" name="skyhs_hosting_solution_enable_early_renewal" value="yes" <?php checked( 'yes', get_option( 'skyhs_hosting_solution_enable_early_renewal', 'no' ) ); ?>>
+                    <input type="hidden" name="zebrabyte_hs_hosting_solution_enable_early_renewal" value="no">
+                    <input type="checkbox" name="zebrabyte_hs_hosting_solution_enable_early_renewal" value="yes" <?php checked( 'yes', get_option( 'zebrabyte_hs_hosting_solution_enable_early_renewal', 'no' ) ); ?>>
                     <?php esc_html_e( 'Allow customers to renew their subscriptions early.', 'zebrabyte-hosting-suite' ); ?>
                 </label>
             </div>

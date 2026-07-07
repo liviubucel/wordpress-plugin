@@ -242,7 +242,7 @@ class ZebraByte_HS_Report_Upcoming_Recurring_Revenue extends WC_Admin_Report {
 		);
 
 		?>
-		<div id="skyhs_hosting_solution_upcoming_recurring_revenue_chart" class="chart-container">
+		<div id="zebrabyte_hs_hosting_solution_upcoming_recurring_revenue_chart" class="chart-container">
 			<div class="chart-placeholder main"></div>
 		</div>
 		<script type="text/javascript">

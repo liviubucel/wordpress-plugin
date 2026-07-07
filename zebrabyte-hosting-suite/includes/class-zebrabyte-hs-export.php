@@ -377,7 +377,7 @@ class ZebraByte_HS_Export {
 
 		// Billing, Subscription, Switch, and Renewal settings
 		$settings['billing_subscription'] = array(
-			'skyhs_hosting_solution_enable_early_renewal'     => get_option( 'skyhs_hosting_solution_enable_early_renewal', 'no' ),
+			'zebrabyte_hs_hosting_solution_enable_early_renewal'     => get_option( 'zebrabyte_hs_hosting_solution_enable_early_renewal', 'no' ),
 			'zebrabyte_hs_drip_downloadable_content_on_renewal'   => get_option( 'zebrabyte_hs_drip_downloadable_content_on_renewal', 'no' ),
 			'zebrabyte_hs_zero_initial_payment_requires_payment' => get_option( 'zebrabyte_hs_zero_initial_payment_requires_payment', 'no' ),
 			'zebrabyte_hs_accept_manual_renewals'                => get_option( 'zebrabyte_hs_accept_manual_renewals', 'no' ),

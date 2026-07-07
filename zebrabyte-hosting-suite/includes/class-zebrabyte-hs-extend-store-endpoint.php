@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 class ZebraByte_HS_Extend_Store_Endpoint {
 
-    const IDENTIFIER = 'skyhs';
+    const IDENTIFIER = 'zebrabyte_hs';
 
     public static function init() {
         if ( ! function_exists( 'woocommerce_store_api_register_endpoint_data' ) ) {

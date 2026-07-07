@@ -5,13 +5,13 @@
 (function() {
     'use strict';
 
-    // Load localized config from skyhshosoDashboard or fallback to global globals
+    // Load localized config from zebrabyte_hsDashboard or fallback to global globals
     var config = {
-        ajaxUrl: typeof skyhshosoDashboard !== 'undefined' && skyhshosoDashboard.ajaxUrl ? skyhshosoDashboard.ajaxUrl : (typeof ajaxurl !== 'undefined' ? ajaxurl : '/wp-admin/admin-ajax.php'),
-        collaboratorNonce: typeof skyhshosoDashboard !== 'undefined' && skyhshosoDashboard.collaboratorNonce ? skyhshosoDashboard.collaboratorNonce : '',
-        dashboardNonce: typeof skyhshosoDashboard !== 'undefined' && skyhshosoDashboard.nonce ? skyhshosoDashboard.nonce : '',
-        switchNonce: typeof skyhshosoDashboard !== 'undefined' && skyhshosoDashboard.switchNonce ? skyhshosoDashboard.switchNonce : '',
-        i18n: typeof skyhshosoDashboard !== 'undefined' && skyhshosoDashboard.i18n ? skyhshosoDashboard.i18n : {}
+        ajaxUrl: typeof zebrabyte_hsDashboard !== 'undefined' && zebrabyte_hsDashboard.ajaxUrl ? zebrabyte_hsDashboard.ajaxUrl : (typeof ajaxurl !== 'undefined' ? ajaxurl : '/wp-admin/admin-ajax.php'),
+        collaboratorNonce: typeof zebrabyte_hsDashboard !== 'undefined' && zebrabyte_hsDashboard.collaboratorNonce ? zebrabyte_hsDashboard.collaboratorNonce : '',
+        dashboardNonce: typeof zebrabyte_hsDashboard !== 'undefined' && zebrabyte_hsDashboard.nonce ? zebrabyte_hsDashboard.nonce : '',
+        switchNonce: typeof zebrabyte_hsDashboard !== 'undefined' && zebrabyte_hsDashboard.switchNonce ? zebrabyte_hsDashboard.switchNonce : '',
+        i18n: typeof zebrabyte_hsDashboard !== 'undefined' && zebrabyte_hsDashboard.i18n ? zebrabyte_hsDashboard.i18n : {}
     };
 
     /**
@@ -767,7 +767,7 @@
                 .then(function(d) {
                     card.classList.remove('zebrabyte-hs-cpanel-card-loading');
                     iconContainer.innerHTML = origHtml;
-                    console.log('=== SKYHS CPANEL SECTION RESPONSE ===', d);
+                    console.log('=== ZEBRABYTE_HS CPANEL SECTION RESPONSE ===', d);
                     if (d.success && d.data && d.data.url) {
                         console.log('Opening section URL:', d.data.url);
                         window.open(d.data.url, '_blank');
@@ -809,7 +809,7 @@
                 .then(function(d) {
                     btn.disabled = false;
                     btn.textContent = origText;
-                    console.log('=== SKYHS WORDPRESS SSO RESPONSE ===', d);
+                    console.log('=== ZEBRABYTE_HS WORDPRESS SSO RESPONSE ===', d);
                     if (d.success && d.data && d.data.url) {
                         console.log('Opening Softaculous WP URL:', d.data.url);
                         window.open(d.data.url, '_blank');
@@ -851,7 +851,7 @@
         var provisionBtn = document.getElementById('zebrabyte-hs-wp-provision-btn');
         if (!provisionBtn) return;
 
-        var wpProvisionNonce = typeof skyhshosoDashboard !== 'undefined' && skyhshosoDashboard.wpProvisionNonce ? skyhshosoDashboard.wpProvisionNonce : '';
+        var wpProvisionNonce = typeof zebrabyte_hsDashboard !== 'undefined' && zebrabyte_hsDashboard.wpProvisionNonce ? zebrabyte_hsDashboard.wpProvisionNonce : '';
         var resultEl = document.getElementById('zebrabyte-hs-wp-provision-result');
         var domainInput = document.getElementById('zebrabyte-hs-wp-domain-input');
         var formView = document.getElementById('zebrabyte-hs-wp-provision-form');

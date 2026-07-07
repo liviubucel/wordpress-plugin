@@ -2,7 +2,7 @@
 /**
  * DNS Editor functionality
  *
- * @package ZebraByte CloudHOSO
+ * @package ZebraByte_HS_Plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;

@@ -405,17 +405,17 @@ class ZebraByte_HS_Subscriptions_Switcher {
 				'type' => 'title',
 				// translators: placeholders are opening and closing link tags
 				'desc' => sprintf( __( 'Allow subscribers to switch (upgrade or downgrade) between different subscriptions. %1$sLearn more%2$s.', 'zebrabyte-hosting-suite' ), '<a href="' . esc_url( 'http://docs.woocommerce.com/document/subscriptions/switching-guide/' ) . '">', '</a>' ),
-				'id'   => 'skyhshoso' . '_switch_settings',
+				'id'   => 'zebrabyte_hs' . '_switch_settings',
 			),
 			array(
 				'type' => 'zebrabyte_hs_switching_options',
-				'id'   => 'skyhshoso' . '_allow_switching',
+				'id'   => 'zebrabyte_hs' . '_allow_switching',
 			),
 			array(
 				'name'     => __( 'Prorate Recurring Payment', 'zebrabyte-hosting-suite' ),
 				'desc'     => __( 'When switching to a subscription with a different recurring payment or billing period, should the price paid for the existing billing period be prorated when switching to the new subscription?', 'zebrabyte-hosting-suite' ),
 				'tip'      => '',
-				'id'       => 'skyhshoso' . '_apportion_recurring_price',
+				'id'       => 'zebrabyte_hs' . '_apportion_recurring_price',
 				'css'      => 'min-width:150px;',
 				'default'  => 'no',
 				'type'     => 'select',
@@ -433,7 +433,7 @@ class ZebraByte_HS_Subscriptions_Switcher {
 				'name'     => __( 'Prorate Sign up Fee', 'zebrabyte-hosting-suite' ),
 				'desc'     => __( 'When switching to a subscription with a sign up fee, you can require the customer pay only the gap between the existing subscription\'s sign up fee and the new subscription\'s sign up fee (if any).', 'zebrabyte-hosting-suite' ),
 				'tip'      => '',
-				'id'       => 'skyhshoso' . '_apportion_sign_up_fee',
+				'id'       => 'zebrabyte_hs' . '_apportion_sign_up_fee',
 				'css'      => 'min-width:150px;',
 				'default'  => 'no',
 				'type'     => 'select',
@@ -449,7 +449,7 @@ class ZebraByte_HS_Subscriptions_Switcher {
 				'name'     => __( 'Prorate Subscription Length', 'zebrabyte-hosting-suite' ),
 				'desc'     => __( 'When switching to a subscription with a length, you can take into account the payments already completed by the customer when determining how many payments the subscriber needs to make for the new subscription.', 'zebrabyte-hosting-suite' ),
 				'tip'      => '',
-				'id'       => 'skyhshoso' . '_apportion_length',
+				'id'       => 'zebrabyte_hs' . '_apportion_length',
 				'css'      => 'min-width:150px;',
 				'default'  => 'no',
 				'type'     => 'select',
@@ -465,7 +465,7 @@ class ZebraByte_HS_Subscriptions_Switcher {
 				'name'     => __( 'Switch Button Text', 'zebrabyte-hosting-suite' ),
 				'desc'     => __( 'Customise the text displayed on the button next to the subscription on the subscriber\'s account page. The default is "Switch Subscription", but you may wish to change this to "Upgrade" or "Change Subscription".', 'zebrabyte-hosting-suite' ),
 				'tip'      => '',
-				'id'       => 'skyhshoso' . '_switch_button_text',
+				'id'       => 'zebrabyte_hs' . '_switch_button_text',
 				'css'      => 'min-width:150px;',
 				'default'  => __( 'Upgrade or Downgrade', 'zebrabyte-hosting-suite' ),
 				'type'     => 'text',
@@ -473,7 +473,7 @@ class ZebraByte_HS_Subscriptions_Switcher {
 			),
 			array(
 				'type' => 'sectionend',
-				'id'   => 'skyhshoso' . '_switch_settings',
+				'id'   => 'zebrabyte_hs' . '_switch_settings',
 			),
 		);
 
@@ -509,11 +509,11 @@ class ZebraByte_HS_Subscriptions_Switcher {
 			<td class="forminp forminp-zebrabyte_hs_switching_options">
 				<div class="zebrabyte_hs_setting_switching_options" id="woocommerce_subscriptions_allow_switching">
 					<label>
-						<input <?php checked( $allow_switching_variable_checked ); ?> type="checkbox" name="<?php echo esc_attr( 'skyhshoso' . '_allow_switching_variable' ) ?>"/>
+						<input <?php checked( $allow_switching_variable_checked ); ?> type="checkbox" name="<?php echo esc_attr( 'zebrabyte_hs' . '_allow_switching_variable' ) ?>"/>
 						<?php echo esc_html_x( 'Between Subscription Variations', 'when to allow switching', 'zebrabyte-hosting-suite' ); ?>
 					</label>
 					<label>
-						<input <?php checked( $allow_switching_grouped_checked ); ?> type="checkbox" name="<?php echo esc_attr( 'skyhshoso' . '_allow_switching_grouped' ) ?>"/>
+						<input <?php checked( $allow_switching_grouped_checked ); ?> type="checkbox" name="<?php echo esc_attr( 'zebrabyte_hs' . '_allow_switching_grouped' ) ?>"/>
 						<?php echo esc_html_x( 'Between Grouped Subscriptions', 'when to allow switching', 'zebrabyte-hosting-suite' ); ?>
 					</label>
 					<?php
@@ -536,7 +536,7 @@ class ZebraByte_HS_Subscriptions_Switcher {
 						}
 
 						$label = $option['label'];
-						$name  = 'skyhshoso' . '_allow_switching_' . $option['id'];
+						$name  = 'zebrabyte_hs' . '_allow_switching_' . $option['id'];
 						$value = get_option( $name, 'no' );
 
 						echo '<label>';
@@ -566,7 +566,7 @@ class ZebraByte_HS_Subscriptions_Switcher {
 		}
 
 		$switch_url     = esc_url( self::get_switch_url( $item_id, $item, $subscription ) );
-		$switch_text    = apply_filters( 'woocommerce_subscriptions_switch_link_text', get_option( 'skyhshoso' . '_switch_button_text', __( 'Upgrade or Downgrade', 'zebrabyte-hosting-suite' ) ), $item_id, $item, $subscription );
+		$switch_text    = apply_filters( 'woocommerce_subscriptions_switch_link_text', get_option( 'zebrabyte_hs' . '_switch_button_text', __( 'Upgrade or Downgrade', 'zebrabyte-hosting-suite' ) ), $item_id, $item, $subscription );
 		$switch_classes = apply_filters( 'woocommerce_subscriptions_switch_link_classes', array( 'zebrabyte-hs-switch-link', 'button' ), $item_id, $item, $subscription );
 
 		$switch_link    = sprintf( '<a href="%s" class="%s">%s</a>', $switch_url, implode( ' ', (array) $switch_classes ), $switch_text );
@@ -1568,8 +1568,8 @@ class ZebraByte_HS_Subscriptions_Switcher {
 
 			$inclusions['trial_length'] = false;
 
-			$apportion_length      = get_option( 'skyhshoso' . '_apportion_length', 'no' );
-			$apportion_sign_up_fee = get_option( 'skyhshoso' . '_apportion_sign_up_fee', 'no' );
+			$apportion_length      = get_option( 'zebrabyte_hs' . '_apportion_length', 'no' );
+			$apportion_sign_up_fee = get_option( 'zebrabyte_hs' . '_apportion_sign_up_fee', 'no' );
 
 			if ( 'yes' == $apportion_length || ( 'virtual' == $apportion_length && $product->is_virtual() ) ) {
 				$inclusions['subscription_length'] = false;
@@ -1708,7 +1708,7 @@ class ZebraByte_HS_Subscriptions_Switcher {
 		_deprecated_function( __METHOD__, '2.0.7', 'zebrabyte_hs_is_product_switchable_type' );
 
 		$allow_switching = false;
-		$switch_setting  = get_option( 'skyhshoso' . '_allow_switching', 'no' );
+		$switch_setting  = get_option( 'zebrabyte_hs' . '_allow_switching', 'no' );
 
 		// does the current switch setting allow switching for variable or variable_grouped
 		if ( 'variable_grouped' == $switch_setting || ( $product->is_type( array( 'variable-subscription', 'subscription_variation' ) ) && 'variable' == $switch_setting ) || ( 'grouped' == $switch_setting && ( $product->is_type( 'grouped' ) || $product->get_parent_id() ) ) ) {
@@ -2075,7 +2075,7 @@ class ZebraByte_HS_Subscriptions_Switcher {
 			$switch_from_zero_manual_subscription = $is_manual_subscription && 0 == $subscription->get_total();
 
 			// Force payment gateway selection for new subscriptions if the old subscription was automatic or manual renewals aren't accepted
-			$force_automatic_payments = ! $is_manual_subscription || 'no' === get_option( 'skyhshoso' . '_accept_manual_renewals', 'no' );
+			$force_automatic_payments = ! $is_manual_subscription || 'no' === get_option( 'zebrabyte_hs' . '_accept_manual_renewals', 'no' );
 
 			if ( $new_recurring_total > 0 && true === $has_future_payments && ( $switch_from_zero_manual_subscription || ( $force_automatic_payments && self::cart_contains_subscription_creating_switch() ) ) ) {
 				WC()->cart->cart_contents[ $cart_item_key ]['subscription_switch']['force_payment'] = true;
@@ -2605,7 +2605,7 @@ class ZebraByte_HS_Subscriptions_Switcher {
 				$all_actions[ $subscription_key ] = array(
 					'switch' => array(
 						'url'  => self::get_switch_link( $subscription_key ),
-						'name' => get_option( 'skyhshoso' . '_switch_button_text', __( 'Upgrade or Downgrade', 'zebrabyte-hosting-suite' ) ),
+						'name' => get_option( 'zebrabyte_hs' . '_switch_button_text', __( 'Upgrade or Downgrade', 'zebrabyte-hosting-suite' ) ),
 					),
 				) + $all_actions[ $subscription_key ];
 			}

@@ -7,7 +7,7 @@
     var $modal = $('#zebrabyte-hs-edit-modal');
 
     // Define a global function that other scripts can call
-    window.skyhshosoOpenSubscriptionModal = function(subId) {
+    window.zebrabyte_hsOpenSubscriptionModal = function(subId) {
         var $btn = $('#sem-save-btn');
         $btn.prop('disabled', true).text(strings.update);
         
@@ -96,7 +96,7 @@
         e.preventDefault();
         var subId = $(this).data('sub-id');
         if (subId) {
-            window.skyhshosoOpenSubscriptionModal(subId);
+            window.zebrabyte_hsOpenSubscriptionModal(subId);
         }
     });
 

@@ -174,7 +174,7 @@ class ZebraByte_HS_Enom_Domain_Sync {
         $credentials = $this->get_enom_credentials();
 
         if ( empty( $credentials['username'] ) || empty( $credentials['password'] ) ) {
-            return array( 'error' => 'Enom API credentials not configured. Go to SKYHS > Enom Settings.' );
+            return array( 'error' => 'Enom API credentials not configured. Go to ZEBRABYTE_HS > Enom Settings.' );
         }
 
         $query = array_merge( array(
@@ -224,7 +224,7 @@ class ZebraByte_HS_Enom_Domain_Sync {
 
             $credentials = $this->get_enom_credentials();
             if ( empty( $credentials['username'] ) || empty( $credentials['password'] ) ) {
-                wp_send_json_error( array( 'message' => 'Enom credentials not saved. Go to SKYHS > Enom Settings first.' ) );
+                wp_send_json_error( array( 'message' => 'Enom credentials not saved. Go to ZEBRABYTE_HS > Enom Settings first.' ) );
             }
 
             set_time_limit( 120 );

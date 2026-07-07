@@ -329,7 +329,7 @@
   box-shadow: 0 0 0 2px rgba(17, 21, 24, 0.2) !important;
 }
 
-/* Specific styles for when domain checker is inside skyhs dashboard */
+/* Specific styles for when domain checker is inside zebrabyte_hs dashboard */
 .zebrabyte-hs-domain-checker-wrapper {
   max-width: 100% !important;
   width: 100% !important;
@@ -458,7 +458,7 @@
   }
 }
 
-/* Ensure these styles are applied in the skyhs dashboard as well */
+/* Ensure these styles are applied in the zebrabyte_hs dashboard as well */
 .zebrabyte-hs-domain-checker-wrapper #load-more-container {
   margin-top: 24px !important;
 }

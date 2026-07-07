@@ -105,7 +105,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</span>
 			<?php endif; ?>
 		<div class="form-row">
-			<?php wp_nonce_field( 'zebrabyte_hs_change_payment_method', '_skyhshosononce', true, true ); ?>
+			<?php wp_nonce_field( 'zebrabyte_hs_change_payment_method', '_zebrabyte_hsnonce', true, true ); ?>
 
 			<?php do_action( 'zebrabyte_hs_subscriptions_change_payment_before_submit' ); ?>
 

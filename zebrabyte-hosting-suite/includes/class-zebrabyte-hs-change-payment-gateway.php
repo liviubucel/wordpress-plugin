@@ -238,7 +238,7 @@ class ZebraByte_HS_Change_Payment_Gateway {
 	 */
 	public static function change_payment_method_via_pay_shortcode() {
 
-		if ( ! isset( $_POST['_skyhshosononce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_skyhshosononce'] ) ), 'zebrabyte_hs_change_payment_method' ) ) {
+		if ( ! isset( $_POST['_zebrabyte_hsnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_zebrabyte_hsnonce'] ) ), 'zebrabyte_hs_change_payment_method' ) ) {
 			return;
 		}
 
@@ -566,7 +566,7 @@ class ZebraByte_HS_Change_Payment_Gateway {
 	public static function maybe_zero_total( $total, $subscription ) {
 		global $wp;
 
-		if ( ! empty( $_POST['_skyhshosononce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_skyhshosononce'] ) ), 'zebrabyte_hs_change_payment_method' ) && isset( $_POST['woocommerce_change_payment'] ) && $subscription instanceof ZebraByte_HS_Subscription && $subscription->get_order_key() == ( isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '' ) && $subscription->get_id() == absint( $_POST['woocommerce_change_payment'] ) ) {
+		if ( ! empty( $_POST['_zebrabyte_hsnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_zebrabyte_hsnonce'] ) ), 'zebrabyte_hs_change_payment_method' ) && isset( $_POST['woocommerce_change_payment'] ) && $subscription instanceof ZebraByte_HS_Subscription && $subscription->get_order_key() == ( isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '' ) && $subscription->get_id() == absint( $_POST['woocommerce_change_payment'] ) ) {
 			$total = 0;
 		} elseif ( ! self::$is_request_to_change_payment && isset( $wp->query_vars['order-pay'] ) ) {
 			// In ZebraByte Cloud, subscriptions are not WC orders, so the order-pay receipt path is not applicable.
@@ -584,7 +584,7 @@ class ZebraByte_HS_Change_Payment_Gateway {
 	 */
 	public static function get_return_url( $return_url ) {
 
-		if ( ! empty( $_POST['_skyhshosononce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_skyhshosononce'] ) ), 'zebrabyte_hs_change_payment_method' ) && isset( $_POST['woocommerce_change_payment'] ) ) {
+		if ( ! empty( $_POST['_zebrabyte_hsnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_zebrabyte_hsnonce'] ) ), 'zebrabyte_hs_change_payment_method' ) && isset( $_POST['woocommerce_change_payment'] ) ) {
 			$return_url = get_permalink( wc_get_page_id( 'myaccount' ) );
 		}
 
@@ -605,7 +605,7 @@ class ZebraByte_HS_Change_Payment_Gateway {
 
 		if ( ! $subscription->is_manual() ) {
 
-			if ( ! empty( $_POST['_skyhshosononce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_skyhshosononce'] ) ), 'zebrabyte_hs_change_payment_method' ) && isset( $_POST['payment_method'] ) ) {
+			if ( ! empty( $_POST['_zebrabyte_hsnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_zebrabyte_hsnonce'] ) ), 'zebrabyte_hs_change_payment_method' ) && isset( $_POST['payment_method'] ) ) {
 				$new_payment_method = sanitize_key( wp_unslash( $_POST['payment_method'] ) );
 			} else {
 				$new_payment_method = $renewal_order->get_payment_method();

@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class ZebraByte_HS_Admin {
-    public static $option_prefix = 'skyhs_hosting_solution';
+    public static $option_prefix = 'zebrabyte_hs_hosting_solution';
 
     public static function insert_setting_after( &$settings, $id, $new_settings, $type = 'single_setting' ) {
         return false;

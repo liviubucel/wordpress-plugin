@@ -74,7 +74,7 @@ class ZebraByte_HS_Early_Renewal_Manager {
 			),
 		);
 
-		ZebraByte_HS_Admin::insert_setting_after( $settings, 'skyhs_hosting_solution_turn_off_automatic_payments', $early_renewal_settings, 'multiple_settings' );
+		ZebraByte_HS_Admin::insert_setting_after( $settings, 'zebrabyte_hs_hosting_solution_turn_off_automatic_payments', $early_renewal_settings, 'multiple_settings' );
 
 		return $settings;
 	}

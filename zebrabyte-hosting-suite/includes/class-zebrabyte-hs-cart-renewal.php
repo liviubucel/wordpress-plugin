@@ -314,7 +314,7 @@ class ZebraByte_HS_Cart_Renewal {
 
 			// The notice displayed when a subscription product has been deleted and the customer attempts to manually renew or make a renewal payment for a failed recurring payment for that product/subscription
 			// translators: placeholder is an item name
-			$product_deleted_error_message = apply_filters( 'skyhs_hosting_solution_renew_deleted_product_error_message', __( 'The %s product has been deleted and can no longer be renewed. Please choose a new product or contact us for assistance.', 'zebrabyte-hosting-suite' ) );
+			$product_deleted_error_message = apply_filters( 'zebrabyte_hs_hosting_solution_renew_deleted_product_error_message', __( 'The %s product has been deleted and can no longer be renewed. Please choose a new product or contact us for assistance.', 'zebrabyte-hosting-suite' ) );
 
 			// Display error message for deleted products
 			if ( false === $product ) {
@@ -479,7 +479,7 @@ class ZebraByte_HS_Cart_Renewal {
 
 				// Allow plugins to add additional strings to the product name for renewals
 				$line_item_name = is_callable( $item_to_renew, 'get_name' ) ? $item_to_renew->get_name() : $item_to_renew['name'];
-				zebrabyte_hs_set_objects_property( $_product, 'name', apply_filters( 'skyhs_hosting_solution_renewal_product_title', $line_item_name, $_product ), 'set_prop_only' );
+				zebrabyte_hs_set_objects_property( $_product, 'name', apply_filters( 'zebrabyte_hs_hosting_solution_renewal_product_title', $line_item_name, $_product ), 'set_prop_only' );
 
 				// Make sure the same quantity is renewed
 				$cart_item_session_data['quantity'] = $item_to_renew['qty'];
@@ -1160,7 +1160,7 @@ class ZebraByte_HS_Cart_Renewal {
 	 */
 	public function hidden_order_itemmeta( $hidden_meta_keys ) {
 
-		if ( apply_filters( 'skyhs_hosting_solution_hide_itemmeta', ! defined( 'ZebraByte_HS_DEBUG' ) || true !== ZebraByte_HS_DEBUG ) ) {
+		if ( apply_filters( 'zebrabyte_hs_hosting_solution_hide_itemmeta', ! defined( 'ZebraByte_HS_DEBUG' ) || true !== ZebraByte_HS_DEBUG ) ) {
 			$hidden_meta_keys[] = '_cart_item_key_' . $this->cart_item_key;
 		}
 
@@ -1325,7 +1325,7 @@ class ZebraByte_HS_Cart_Renewal {
 			// By default, a fee is automatically recurring if it was applied to the renewal order.
 			$is_recurring_fee = in_array( $fee->name . wc_format_decimal( $fee->amount ), $renewal_order_fees );
 
-			if ( true === apply_filters( 'skyhs_hosting_solution_is_recurring_fee', $is_recurring_fee, $fee, $cart ) ) {
+			if ( true === apply_filters( 'zebrabyte_hs_hosting_solution_is_recurring_fee', $is_recurring_fee, $fee, $cart ) ) {
 				if ( is_callable( array( $cart, 'fees_api' ) ) ) { // WC 3.2 +
 					$cart->fees_api()->add_fee( $fee );
 				} else {
@@ -1524,7 +1524,7 @@ class ZebraByte_HS_Cart_Renewal {
 	 * @since 1.0.0
 	 */
 	public function maybe_disable_manual_renewal_stock_validation() {
-		if ( apply_filters( 'skyhs_hosting_solution_disable_manual_renewal_stock_validation', false ) ) {
+		if ( apply_filters( 'zebrabyte_hs_hosting_solution_disable_manual_renewal_stock_validation', false ) ) {
 			ZebraByte_HS_Renewal_Cart_Stock_Manager::attach_callbacks();
 		}
 	}

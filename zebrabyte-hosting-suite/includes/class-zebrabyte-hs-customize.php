@@ -60,7 +60,7 @@ class ZebraByte_HS_Customize {
 
         wp_localize_script(
             'zebrabyte-hs-menu-builder',
-            'skyhshosoMenuBuilder',
+            'zebrabyte_hsMenuBuilder',
             array(
                 'ajaxUrl' => admin_url( 'admin-ajax.php' ),
                 'nonce'   => wp_create_nonce( 'zebrabyte_hs_menu_builder' ),

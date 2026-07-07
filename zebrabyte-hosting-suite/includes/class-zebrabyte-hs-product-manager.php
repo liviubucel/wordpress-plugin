@@ -35,7 +35,7 @@ class ZebraByte_HS_Product_Manager {
     }
 
     /**
-     * Add "Products" submenu under SKYHS.
+     * Add "Products" submenu under ZEBRABYTE_HS.
      */
     public function add_admin_page() {
         add_submenu_page(
@@ -781,7 +781,7 @@ class ZebraByte_HS_Product_Manager {
             wp_send_json_error( array( 'message' => __( 'Product name is required.', 'zebrabyte-hosting-suite' ) ) );
         }
 
-        $skyhs_type = isset( $_POST['product_type'] ) ? sanitize_text_field( wp_unslash( $_POST['product_type'] ) ) : 'zebrabyte_hs_hosting';
+        $zebrabyte_hs_type = isset( $_POST['product_type'] ) ? sanitize_text_field( wp_unslash( $_POST['product_type'] ) ) : 'zebrabyte_hs_hosting';
 
         // Common fields
         $server_id    = isset( $_POST['server_id'] ) ? intval( $_POST['server_id'] ) : 0;
@@ -812,7 +812,7 @@ class ZebraByte_HS_Product_Manager {
 
         // Extract WP Site specific fields if simple
         $wp_data = array();
-        if ( 'zebrabyte_hs_wp_site' === $skyhs_type ) {
+        if ( 'zebrabyte_hs_wp_site' === $zebrabyte_hs_type ) {
             $wp_data['wp_host_user'] = isset( $_POST['wp_host_user'] ) ? sanitize_text_field( wp_unslash( $_POST['wp_host_user'] ) ) : '';
             $wp_data['wp_storage']   = isset( $_POST['wp_storage'] ) ? intval( $_POST['wp_storage'] ) : 500;
             $wp_data['wp_memory']    = isset( $_POST['wp_memory'] ) ? sanitize_text_field( wp_unslash( $_POST['wp_memory'] ) ) : '128M';
@@ -821,14 +821,14 @@ class ZebraByte_HS_Product_Manager {
         try {
             switch ( $pricing_model ) {
                 case 'simple-one-time':
-                    $product_id = $this->create_simple_product( $product_name, $skyhs_type, $server_id, $hosting_plan, $features, false, $pricing_data, $existing_id, $wp_data );
+                    $product_id = $this->create_simple_product( $product_name, $zebrabyte_hs_type, $server_id, $hosting_plan, $features, false, $pricing_data, $existing_id, $wp_data );
                     break;
                 case 'simple-subscription':
-                    $product_id = $this->create_simple_product( $product_name, $skyhs_type, $server_id, $hosting_plan, $features, true, $pricing_data, $existing_id, $wp_data );
+                    $product_id = $this->create_simple_product( $product_name, $zebrabyte_hs_type, $server_id, $hosting_plan, $features, true, $pricing_data, $existing_id, $wp_data );
                     break;
                 case 'variable-one-time':
                 case 'variable-subscription':
-                    $product_id = $this->create_variable_product( $product_name, $skyhs_type, $payment, $server_id, $variations_data, $existing_id );
+                    $product_id = $this->create_variable_product( $product_name, $zebrabyte_hs_type, $payment, $server_id, $variations_data, $existing_id );
                     break;
                 default:
                     wp_send_json_error( array( 'message' => __( 'Invalid pricing model.', 'zebrabyte-hosting-suite' ) ) );
@@ -914,7 +914,7 @@ class ZebraByte_HS_Product_Manager {
     /**
      * Create or update a simple (or subscription) product.
      */
-    private function create_simple_product( $name, $skyhs_type, $server_id, $hosting_plan, $features, $is_subscription, $pricing_data = array(), $product_id = 0, $wp_data = array() ) {
+    private function create_simple_product( $name, $zebrabyte_hs_type, $server_id, $hosting_plan, $features, $is_subscription, $pricing_data = array(), $product_id = 0, $wp_data = array() ) {
         if ( $product_id ) {
             $product = wc_get_product( $product_id );
             if ( ! $product || $product->is_type( 'variable' ) ) {
@@ -945,7 +945,7 @@ class ZebraByte_HS_Product_Manager {
         $pid = $product->get_id();
 
         // Save ZebraByte Cloud meta
-        update_post_meta( $pid, '_zebrabyte_hs_product_type', $skyhs_type );
+        update_post_meta( $pid, '_zebrabyte_hs_product_type', $zebrabyte_hs_type );
         update_post_meta( $pid, '_zebrabyte_hs_is_subscription', $is_subscription ? 'yes' : '' );
         if ( $server_id ) {
             update_post_meta( $pid, '_zebrabyte_hs_server_id', $server_id );
@@ -957,7 +957,7 @@ class ZebraByte_HS_Product_Manager {
             update_post_meta( $pid, '_zebrabyte_hs_hosting_features', $features );
         }
 
-        if ( 'zebrabyte_hs_wp_site' === $skyhs_type ) {
+        if ( 'zebrabyte_hs_wp_site' === $zebrabyte_hs_type ) {
             $wp_host_user = isset( $wp_data['wp_host_user'] ) ? sanitize_text_field( $wp_data['wp_host_user'] ) : '';
             $wp_storage   = isset( $wp_data['wp_storage'] ) ? intval( $wp_data['wp_storage'] ) : 500;
             $wp_memory    = isset( $wp_data['wp_memory'] ) ? sanitize_text_field( $wp_data['wp_memory'] ) : '128M';
@@ -983,7 +983,7 @@ class ZebraByte_HS_Product_Manager {
     /**
      * Create or update a variable product with multiple plan options.
      */
-    private function create_variable_product( $name, $skyhs_type, $payment, $server_id, $variations_data = array(), $product_id = 0 ) {
+    private function create_variable_product( $name, $zebrabyte_hs_type, $payment, $server_id, $variations_data = array(), $product_id = 0 ) {
         if ( empty( $variations_data ) || ! is_array( $variations_data ) ) {
             return new WP_Error( 'no_variations', __( 'At least one plan is required.', 'zebrabyte-hosting-suite' ) );
         }
@@ -1066,13 +1066,13 @@ class ZebraByte_HS_Product_Manager {
         $pid = $product->get_id();
 
         // Save ZebraByte Cloud meta on parent
-        update_post_meta( $pid, '_zebrabyte_hs_product_type', $skyhs_type );
+        update_post_meta( $pid, '_zebrabyte_hs_product_type', $zebrabyte_hs_type );
         update_post_meta( $pid, '_zebrabyte_hs_is_subscription', $is_subscription ? 'yes' : '' );
         if ( $server_id ) {
             update_post_meta( $pid, '_zebrabyte_hs_server_id', $server_id );
         }
 
-        if ( ! empty( $variations ) && 'zebrabyte_hs_wp_site' === $skyhs_type ) {
+        if ( ! empty( $variations ) && 'zebrabyte_hs_wp_site' === $zebrabyte_hs_type ) {
             $first_v = $variations[0];
             update_post_meta( $pid, '_zebrabyte_hs_wp_host_user', $first_v['wp_host_user'] );
             update_post_meta( $pid, '_zebrabyte_hs_wp_storage', $first_v['wp_storage'] );
@@ -1106,7 +1106,7 @@ class ZebraByte_HS_Product_Manager {
                 update_post_meta( $vid, '_zebrabyte_hs_trial_period', 'day' );
             }
 
-            if ( 'zebrabyte_hs_wp_site' === $skyhs_type ) {
+            if ( 'zebrabyte_hs_wp_site' === $zebrabyte_hs_type ) {
                 update_post_meta( $vid, '_zebrabyte_hs_wp_host_user', $v['wp_host_user'] );
                 update_post_meta( $vid, '_zebrabyte_hs_wp_storage', $v['wp_storage'] );
                 update_post_meta( $vid, '_zebrabyte_hs_wp_memory', $v['wp_memory'] );

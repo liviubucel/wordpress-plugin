@@ -2,7 +2,7 @@
  * Admin styles for Hosting Solution plugin
  */
 
-/* SKYHS menu styles */
+/* ZEBRABYTE_HS menu styles */
 #adminmenu li.toplevel_page_zebrabyte-hs-dashboard div.wp-menu-image:before {
     color: #0073aa;
 }
@@ -68,7 +68,7 @@
     font-weight: bold;
 }
 
-/* Custom SKYHS icon color on hover */
+/* Custom ZEBRABYTE_HS icon color on hover */
 #adminmenu li.toplevel_page_zebrabyte-hs-dashboard:hover div.wp-menu-image:before,
 #adminmenu li.toplevel_page_zebrabyte-hs-dashboard.current div.wp-menu-image:before {
     color: #00a0d2;

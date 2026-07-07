@@ -26,7 +26,7 @@ class ZebraByte_HS_Report_Cache_Manager {
 	 *
 	 */
 	private $update_events_and_classes = array(
-		'skyhs_hosting_solution_reports_schedule_cache_updates' => array( // a custom hook that can be called to schedule a full cache update, used by ZebraByte_HS_Upgrader
+		'zebrabyte_hs_hosting_solution_reports_schedule_cache_updates' => array( // a custom hook that can be called to schedule a full cache update, used by ZebraByte_HS_Upgrader
 			0 => 'ZebraByte_HS_Report_Dashboard',
 			1 => 'ZebraByte_HS_Report_Subscription_Events_By_Date',
 			2 => 'ZebraByte_HS_Report_Upcoming_Recurring_Revenue',
@@ -38,7 +38,7 @@ class ZebraByte_HS_Report_Cache_Manager {
 			1 => 'ZebraByte_HS_Report_Subscription_Events_By_Date',
 			5 => 'ZebraByte_HS_Report_Subscription_By_Customer',
 		),
-		'skyhs_hosting_solution_switch_completed' => array(
+		'zebrabyte_hs_hosting_solution_switch_completed' => array(
 			1 => 'ZebraByte_HS_Report_Subscription_Events_By_Date',
 		),
 		'woocommerce_subscription_status_changed'    => array(
@@ -107,7 +107,7 @@ class ZebraByte_HS_Report_Cache_Manager {
 		// Add system status information.
 		add_filter( 'zebrabyte_hs_system_status', array( $this, 'add_system_status_info' ) );
 
-		add_action( 'skyhs_hosting_solution_upgraded', array( $this, 'transfer_large_site_cache_option' ), 10, 2 );
+		add_action( 'zebrabyte_hs_hosting_solution_upgraded', array( $this, 'transfer_large_site_cache_option' ), 10, 2 );
 	}
 
 	/**
@@ -188,7 +188,7 @@ class ZebraByte_HS_Report_Cache_Manager {
 		 * @param bool   $enabled      Whether report updates are enabled.
 		 * @param string $report_class The report class to use.
 		 */
-		if ( ! apply_filters( 'zebrabyte_hs_report_cache_updates_enabled', 'yes' === get_option( 'skyhs_hosting_solution_cache_updates_enabled', 'yes' ), $report_class ) ) {
+		if ( ! apply_filters( 'zebrabyte_hs_report_cache_updates_enabled', 'yes' === get_option( 'zebrabyte_hs_hosting_solution_cache_updates_enabled', 'yes' ), $report_class ) ) {
 			return;
 		}
 
@@ -281,17 +281,17 @@ class ZebraByte_HS_Report_Cache_Manager {
 
 		// Check for the error types that matter to us.
 		if ( $error['type'] & ( E_ERROR | E_PARSE | E_COMPILE_ERROR | E_USER_ERROR | E_RECOVERABLE_ERROR ) ) {
-			$failures = get_option( 'skyhs_hosting_solution_cache_updates_failures', 0 );
+			$failures = get_option( 'zebrabyte_hs_hosting_solution_cache_updates_failures', 0 );
 			$failures++;
-			update_option( 'skyhs_hosting_solution_cache_updates_failures', $failures, false );
+			update_option( 'zebrabyte_hs_hosting_solution_cache_updates_failures', $failures, false );
 
 			/**
 			 * Filter the allowed number of detected failures before we turn off cache updates.
 			 *
 			 * @param int $threshold The failure count threshold.
 			 */
-			if ( $failures > apply_filters( 'skyhs_hosting_solution_cache_updates_failures_threshold', 2 ) ) {
-				update_option( 'skyhs_hosting_solution_cache_updates_enabled', 'no', false );
+			if ( $failures > apply_filters( 'zebrabyte_hs_hosting_solution_cache_updates_failures_threshold', 2 ) ) {
+				update_option( 'zebrabyte_hs_hosting_solution_cache_updates_enabled', 'no', false );
 			}
 		}
 	}
@@ -306,8 +306,8 @@ class ZebraByte_HS_Report_Cache_Manager {
 	 * @return array Filtered status data.
 	 */
 	public function add_system_status_info( $data ) {
-		$cache_enabled = ( 'yes' === get_option( 'skyhs_hosting_solution_cache_updates_enabled', 'yes' ) );
-		$failures      = get_option( 'skyhs_hosting_solution_cache_updates_failures', 0 );
+		$cache_enabled = ( 'yes' === get_option( 'zebrabyte_hs_hosting_solution_cache_updates_enabled', 'yes' ) );
+		$failures      = get_option( 'zebrabyte_hs_hosting_solution_cache_updates_failures', 0 );
 		$new_data      = array(
 			'zebrabyte_hs_report_cache_enabled'  => array(
 				'name'    => _x( 'Report Cache Enabled', 'Whether the Report Cache has been enabled', 'zebrabyte-hosting-suite' ),

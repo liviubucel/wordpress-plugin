@@ -255,13 +255,13 @@ class ZebraByte_HS_PayPal {
 						}
 
 						// ZebraByte Cloud: iterate over subscriptions linked to this order
-						$skyhso_subscriptions = ZebraByte_HS_Subscription_DB::get_by_order( $order->get_id() );
-						if ( ! empty( $skyhso_subscriptions ) ) {
-							foreach ( $skyhso_subscriptions as $skyhso_subscription ) {
-								if ( is_object( $skyhso_subscription ) && method_exists( $skyhso_subscription, 'set_payment_method' ) ) {
-									$skyhso_subscription->set_payment_method( $payment_method );
+						$zebrabyte_hso_subscriptions = ZebraByte_HS_Subscription_DB::get_by_order( $order->get_id() );
+						if ( ! empty( $zebrabyte_hso_subscriptions ) ) {
+							foreach ( $zebrabyte_hso_subscriptions as $zebrabyte_hso_subscription ) {
+								if ( is_object( $zebrabyte_hso_subscription ) && method_exists( $zebrabyte_hso_subscription, 'set_payment_method' ) ) {
+									$zebrabyte_hso_subscription->set_payment_method( $payment_method );
 								}
-								zebrabyte_hs_set_paypal_id( $skyhso_subscription, $billing_agreement_response->get_billing_agreement_id() );
+								zebrabyte_hs_set_paypal_id( $zebrabyte_hso_subscription, $billing_agreement_response->get_billing_agreement_id() );
 							}
 						}
 

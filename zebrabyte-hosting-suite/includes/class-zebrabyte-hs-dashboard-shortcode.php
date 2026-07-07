@@ -216,7 +216,7 @@ class ZebraByte_HS_Dashboard_Shortcode {
             // Localize script with all needed data
             wp_localize_script(
                 'zebrabyte-hs-dashboard',
-                'skyhshosoDashboard',
+                'zebrabyte_hsDashboard',
                 array(
                     'ajaxUrl'            => admin_url( 'admin-ajax.php' ),
                     'nonce'              => wp_create_nonce( 'zebrabyte_hs_dashboard_nonce' ),

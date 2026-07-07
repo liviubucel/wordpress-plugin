@@ -15,15 +15,15 @@ if (defined('WP_INSTALLING') && WP_INSTALLING) {
 // CONFIGURATION — injected during provisioning
 // ═══════════════════════════════════════════════════════════════
 
-define('SKYHS_STORAGE_MB',    STORAGE_MB_VALUE);
-define('SKYHS_STORAGE_BYTES', SKYHS_STORAGE_MB * 1048576);
-define('SKYHS_CACHE_TTL',     300);
+define('ZEBRABYTE_HS_STORAGE_MB',    STORAGE_MB_VALUE);
+define('ZEBRABYTE_HS_STORAGE_BYTES', ZEBRABYTE_HS_STORAGE_MB * 1048576);
+define('ZEBRABYTE_HS_CACHE_TTL',     300);
 
 // ═══════════════════════════════════════════════════════════════
 // 1. STORAGE — HELPERS
 // ═══════════════════════════════════════════════════════════════
 
-function skyhs_calculate_usage(): float {
+function zebrabyte_hs_calculate_usage(): float {
     $total = 0;
     $roots = array_unique([
         rtrim(ABSPATH, '/'),
@@ -45,22 +45,22 @@ function skyhs_calculate_usage(): float {
     return (float) $total;
 }
 
-function skyhs_get_usage(bool $force = false): float {
+function zebrabyte_hs_get_usage(bool $force = false): float {
     if (!$force) {
-        $cached = get_transient('skyhs_storage_used_bytes');
+        $cached = get_transient('zebrabyte_hs_storage_used_bytes');
         if (false !== $cached) return (float) $cached;
     }
-    $bytes = skyhs_calculate_usage();
-    set_transient('skyhs_storage_used_bytes', $bytes, SKYHS_CACHE_TTL);
+    $bytes = zebrabyte_hs_calculate_usage();
+    set_transient('zebrabyte_hs_storage_used_bytes', $bytes, ZEBRABYTE_HS_CACHE_TTL);
     return $bytes;
 }
 
-function skyhs_is_full(bool $force = false): bool {
-    return skyhs_get_usage($force) >= SKYHS_STORAGE_BYTES;
+function zebrabyte_hs_is_full(bool $force = false): bool {
+    return zebrabyte_hs_get_usage($force) >= ZEBRABYTE_HS_STORAGE_BYTES;
 }
 
-function skyhs_bust_cache(): void {
-    delete_transient('skyhs_storage_used_bytes');
+function zebrabyte_hs_bust_cache(): void {
+    delete_transient('zebrabyte_hs_storage_used_bytes');
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -69,34 +69,34 @@ function skyhs_bust_cache(): void {
 
 add_filter('upgrader_pre_install', function ($return, $extra) {
     if (is_wp_error($return)) return $return;
-    if (skyhs_is_full()) {
+    if (zebrabyte_hs_is_full()) {
         return new WP_Error(
-            'skyhs_storage_full',
-            sprintf('Storage limit of %d MB reached. Free space before installing.', SKYHS_STORAGE_MB)
+            'zebrabyte_hs_storage_full',
+            sprintf('Storage limit of %d MB reached. Free space before installing.', ZEBRABYTE_HS_STORAGE_MB)
         );
     }
     return $return;
 }, 999, 2);
 
 add_filter('wp_handle_upload_prefilter', function ($file) {
-    if (skyhs_is_full()) {
-        $file['error'] = sprintf('Storage limit of %d MB reached.', SKYHS_STORAGE_MB);
+    if (zebrabyte_hs_is_full()) {
+        $file['error'] = sprintf('Storage limit of %d MB reached.', ZEBRABYTE_HS_STORAGE_MB);
     }
     return $file;
 });
 
 add_filter('wp_handle_sideload_prefilter', function ($file) {
-    if (skyhs_is_full()) {
-        $file['error'] = sprintf('Storage limit of %d MB reached.', SKYHS_STORAGE_MB);
+    if (zebrabyte_hs_is_full()) {
+        $file['error'] = sprintf('Storage limit of %d MB reached.', ZEBRABYTE_HS_STORAGE_MB);
     }
     return $file;
 });
 
 add_action('xmlrpc_call', function ($method) {
     if (in_array($method, ['metaWeblog.newMediaObject', 'wp.uploadFile'], true)) {
-        if (skyhs_is_full()) {
+        if (zebrabyte_hs_is_full()) {
             wp_die(
-                sprintf('Storage limit of %d MB reached.', SKYHS_STORAGE_MB),
+                sprintf('Storage limit of %d MB reached.', ZEBRABYTE_HS_STORAGE_MB),
                 'Storage Full',
                 ['response' => 507]
             );
@@ -107,10 +107,10 @@ add_action('xmlrpc_call', function ($method) {
 add_filter('rest_pre_dispatch', function ($result, $server, $request) {
     if (!is_null($result)) return $result;
     if (empty($request->get_file_params())) return $result;
-    if (skyhs_is_full()) {
+    if (zebrabyte_hs_is_full()) {
         return new WP_Error(
-            'skyhs_storage_full',
-            sprintf('Storage limit of %d MB reached.', SKYHS_STORAGE_MB),
+            'zebrabyte_hs_storage_full',
+            sprintf('Storage limit of %d MB reached.', ZEBRABYTE_HS_STORAGE_MB),
             ['status' => 507]
         );
     }
@@ -119,13 +119,13 @@ add_filter('rest_pre_dispatch', function ($result, $server, $request) {
 
 foreach (['add_attachment', 'delete_attachment', 'upgrader_process_complete',
           'wp_handle_upload', 'wp_handle_sideload'] as $hook) {
-    add_action($hook, 'skyhs_bust_cache');
+    add_action($hook, 'zebrabyte_hs_bust_cache');
 }
 
 add_action('init', function () {
     if (!is_admin() && !wp_doing_ajax() && !defined('XMLRPC_REQUEST')) return;
     if (empty($_FILES) && !doing_action('upgrader_pre_install')) return;
-    $remaining_bytes = max(0, SKYHS_STORAGE_BYTES - skyhs_get_usage());
+    $remaining_bytes = max(0, ZEBRABYTE_HS_STORAGE_BYTES - zebrabyte_hs_get_usage());
     $remaining_mb    = max(1, (int)($remaining_bytes / 1048576));
     $server_limit    = (int)ini_get('upload_max_filesize') * 1048576;
     if ($remaining_bytes < $server_limit) {
@@ -187,9 +187,9 @@ add_filter('wp_handle_upload_prefilter', function ($file) {
 
 add_action('admin_notices', function () {
     if (!current_user_can('manage_options')) return;
-    $used_bytes = skyhs_get_usage();
+    $used_bytes = zebrabyte_hs_get_usage();
     $used_mb    = $used_bytes / 1048576;
-    $pct        = min(100, ($used_mb / SKYHS_STORAGE_MB) * 100);
+    $pct        = min(100, ($used_mb / ZEBRABYTE_HS_STORAGE_MB) * 100);
     $color      = $pct >= 90 ? '#dc3232' : ($pct >= 70 ? '#ffb900' : '#46b450');
     printf(
         '<div class="notice notice-info"><p>
@@ -200,7 +200,7 @@ add_action('admin_notices', function () {
                     border-radius:5px;"></span>
             </span>
         </p></div>',
-        $used_mb, SKYHS_STORAGE_MB, $pct,
+        $used_mb, ZEBRABYTE_HS_STORAGE_MB, $pct,
         esc_attr(number_format($pct, 1)), esc_attr($color)
     );
 });

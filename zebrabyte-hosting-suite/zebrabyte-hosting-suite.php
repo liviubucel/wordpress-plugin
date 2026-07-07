@@ -26,28 +26,28 @@ define( 'ZEBRABYTE_HS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZEBRABYTE_HS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 // Legacy constants for backwards compatibility with internal includes
-define( 'ZEBRABYTE_HS_VERSION', ZEBRABYTE_HS_VERSION );
-define( 'ZEBRABYTE_HS_PLUGIN_DIR', ZEBRABYTE_HS_PLUGIN_DIR );
-define( 'ZEBRABYTE_HS_PLUGIN_URL', ZEBRABYTE_HS_PLUGIN_URL );
+// Legacy alias removed
+// Legacy alias removed
+// Legacy alias removed
 
 /**
  * The main plugin class
  */
-final class ZebraByte CloudHOSO {
+final class ZebraByte_HS_Plugin {
 
     /**
      * Singleton instance
      *
-     * @var ZebraByte CloudHOSO
+     * @var ZebraByte_HS_Plugin
      */
     protected static $instance = null;
 
     /**
-     * Main ZebraByte CloudHOSO Instance.
+     * Main ZebraByte_HS_Plugin Instance.
      *
-     * Ensures only one instance of ZebraByte CloudHOSO is loaded or can be loaded.
+     * Ensures only one instance of ZebraByte_HS_Plugin is loaded or can be loaded.
      *
-     * @return ZebraByte CloudHOSO - Main instance.
+     * @return ZebraByte_HS_Plugin - Main instance.
      */
     public static function instance() {
         if ( is_null( self::$instance ) ) {
@@ -640,18 +640,18 @@ final class ZebraByte CloudHOSO {
 }
 
 /**
- * Main instance of ZebraByte CloudHOSO.
+ * Main instance of ZebraByte_HS_Plugin.
  *
- * Returns the main instance of ZebraByte CloudHOSO to prevent the need to use globals.
+ * Returns the main instance of ZebraByte_HS_Plugin to prevent the need to use globals.
  *
- * @return ZebraByte CloudHOSO
+ * @return ZebraByte_HS_Plugin
  */
-function ZebraByte CloudHOSO() {
-    return ZebraByte CloudHOSO::instance();
+function ZebraByte_HS_Plugin() {
+    return ZebraByte_HS_Plugin::instance();
 }
 
 // Initialize the plugin
-add_action( 'plugins_loaded', 'ZebraByte CloudHOSO', 10 );
+add_action( 'plugins_loaded', 'ZebraByte_HS_Plugin', 10 );
 
 // Declare HPOS compatibility
 add_action( 'before_woocommerce_init', function() {
@@ -706,7 +706,7 @@ add_filter( 'map_meta_cap', function( $caps, $cap, $user_id, $args ) {
  * Activation hook — create DB tables and schedule cron jobs.
  */
 function zebrabyte_hs_hosting_solution_activate() {
-    if ( ! ZebraByte CloudHOSO()->is_woocommerce_active() ) {
+    if ( ! ZebraByte_HS_Plugin()->is_woocommerce_active() ) {
         deactivate_plugins( plugin_basename( __FILE__ ) );
         wp_die( esc_html__( 'ZebraByte Cloud Hosting Solution requires WooCommerce to be installed and activated.', 'zebrabyte-hosting-suite' ) );
     }

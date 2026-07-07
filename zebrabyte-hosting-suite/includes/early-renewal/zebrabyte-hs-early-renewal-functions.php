@@ -75,7 +75,7 @@ function zebrabyte_hs_can_user_renew_early( $subscription, $user_id = 0 ) {
 	}
 
 	if ( ! empty( $reason ) ) {
-		return apply_filters( 'skyhs_hosting_solution_can_user_renew_early', false, $subscription, $user_id, $reason );
+		return apply_filters( 'zebrabyte_hs_hosting_solution_can_user_renew_early', false, $subscription, $user_id, $reason );
 	}
 
 	// Make sure all line items still exist.
@@ -102,7 +102,7 @@ function zebrabyte_hs_can_user_renew_early( $subscription, $user_id = 0 ) {
 	 * @param string          $reason          The reason why the subscription cannot be renewed early. Empty
 	 *                                         string if the subscription can be renewed early.
 	 */
-	return apply_filters( 'skyhs_hosting_solution_can_user_renew_early', $can_renew_early, $subscription, $user_id, $reason );
+	return apply_filters( 'zebrabyte_hs_hosting_solution_can_user_renew_early', $can_renew_early, $subscription, $user_id, $reason );
 }
 
 /**
@@ -128,7 +128,7 @@ function zebrabyte_hs_get_early_renewal_url( $subscription ) {
 	 * @param string $url The early renewal URL.
 	 * @param int    $subscription_id The ID of the subscription to renew to.
 	 */
-	return apply_filters( 'skyhs_hosting_solution_get_early_renewal_url', $url, $subscription_id ); // nosemgrep: audit.php.wp.security.xss.query-arg -- False positive. $url is escaped in the template and escaping URLs should be done at the point of output or usage.
+	return apply_filters( 'zebrabyte_hs_hosting_solution_get_early_renewal_url', $url, $subscription_id ); // nosemgrep: audit.php.wp.security.xss.query-arg -- False positive. $url is escaped in the template and escaping URLs should be done at the point of output or usage.
 }
 
 /**

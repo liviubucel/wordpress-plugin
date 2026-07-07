@@ -143,7 +143,7 @@ class ZebraByte_HS_PayPal_Reference_Transaction_API_Request {
 		$this->add_parameters( array(
 			'TOKEN'            => $token,
 			'PAYERID'          => $args['payer_id'],
-			'BUTTONSOURCE'     => 'ZebraByte Cloud_Cart',
+			'BUTTONSOURCE'     => 'ZebraByte_HS_Cart',
 			'RETURNFMFDETAILS' => 1,
 		) );
 
@@ -219,7 +219,7 @@ class ZebraByte_HS_PayPal_Reference_Transaction_API_Request {
 		// set base params
 		$this->add_parameters( array(
 			'REFERENCEID'      => $reference_id,
-			'BUTTONSOURCE'     => 'ZebraByte Cloud_Cart',
+			'BUTTONSOURCE'     => 'ZebraByte_HS_Cart',
 			'RETURNFMFDETAILS' => $args['return_fraud_filters'],
 			'NOTIFYURL'        => $args['notify_url'],
 		) );

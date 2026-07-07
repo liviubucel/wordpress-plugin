@@ -167,7 +167,7 @@ class ZebraByte_HS_Report_Retention_Rate extends WC_Admin_Report {
 		}
 
 		?>
-		<div class="chart-container" id="skyhs_hosting_solution_retention_chart">
+		<div class="chart-container" id="zebrabyte_hs_hosting_solution_retention_chart">
 			<div class="chart-placeholder main"></div>
 		</div>
 		<script type="text/javascript">

@@ -373,8 +373,8 @@
     $container.on('click', '.sa-edit-btn', function(e) {
         e.preventDefault();
         var id = $(this).data('id');
-        if (window.skyhshosoOpenSubscriptionModal) {
-            window.skyhshosoOpenSubscriptionModal(id);
+        if (window.zebrabyte_hsOpenSubscriptionModal) {
+            window.zebrabyte_hsOpenSubscriptionModal(id);
         }
     });
 

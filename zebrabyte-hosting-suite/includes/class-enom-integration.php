@@ -33,7 +33,7 @@ class ZebraByte_HS_Enom_Integration {
 
     public function zebrabyte_hs_add_enom_settings_page() {
         // This hook needs to exist for rendering the page,
-        // but we don't show it in the menu as it will be under SKYHS
+        // but we don't show it in the menu as it will be under ZEBRABYTE_HS
         add_options_page(
             'Enom Settings',
             'Enom Settings',
@@ -231,7 +231,7 @@ class ZebraByte_HS_Enom_Integration {
         $credentials = $this->zebrabyte_hs_get_enom_credentials();
 
         if ( empty( $credentials['username'] ) || empty( $credentials['password'] ) ) {
-            return array( 'error' => 'eNom API credentials are not configured. Go to SKYHS > Enom Settings to set them up.' );
+            return array( 'error' => 'eNom API credentials are not configured. Go to ZEBRABYTE_HS > Enom Settings to set them up.' );
         }
 
         $elapsed = ( microtime( true ) - self::$last_api_call_time );

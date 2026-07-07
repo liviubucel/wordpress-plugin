@@ -7,11 +7,11 @@
 	}
 
 	function getSubsData( arg ) {
-		if ( arg && arg.skyhs && arg.skyhs.billing_period ) {
-			return arg.skyhs;
+		if ( arg && arg.zebrabyte_hs && arg.zebrabyte_hs.billing_period ) {
+			return arg.zebrabyte_hs;
 		}
-		if ( arg && arg.extensions && arg.extensions.skyhs && arg.extensions.skyhs.billing_period ) {
-			return arg.extensions.skyhs;
+		if ( arg && arg.extensions && arg.extensions.zebrabyte_hs && arg.extensions.zebrabyte_hs.billing_period ) {
+			return arg.extensions.zebrabyte_hs;
 		}
 		return null;
 	}

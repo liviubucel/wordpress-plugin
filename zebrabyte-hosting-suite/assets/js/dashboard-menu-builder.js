@@ -87,7 +87,7 @@
 
     initDeleteEndpoint: function () {
       $('#zebrabyte-hs-menu-items').on('click', '.zebrabyte-hs-delete-endpoint-btn', function () {
-        if (!confirm(skyhshosoMenuBuilder.i18n.deleteConfirm)) {
+        if (!confirm(zebrabyte_hsMenuBuilder.i18n.deleteConfirm)) {
           return;
         }
         $(this).closest('.zebrabyte-hs-menu-item').fadeOut(300, function () {
@@ -103,9 +103,9 @@
         var $statusTop = $('.zebrabyte-hs-menu-save-status');
         var $statusBottom = $('.zebrabyte-hs-menu-save-status-bottom');
 
-        $btn.prop('disabled', true).text(skyhshosoMenuBuilder.i18n.saving);
-        $statusTop.text(skyhshosoMenuBuilder.i18n.saving).css('color', '#646970');
-        $statusBottom.text(skyhshosoMenuBuilder.i18n.saving).css('color', '#646970');
+        $btn.prop('disabled', true).text(zebrabyte_hsMenuBuilder.i18n.saving);
+        $statusTop.text(zebrabyte_hsMenuBuilder.i18n.saving).css('color', '#646970');
+        $statusBottom.text(zebrabyte_hsMenuBuilder.i18n.saving).css('color', '#646970');
 
         var items = [];
         $('#zebrabyte-hs-menu-items').find('.zebrabyte-hs-menu-item').each(function () {
@@ -140,29 +140,29 @@
         });
 
         $.ajax({
-          url: skyhshosoMenuBuilder.ajaxUrl,
+          url: zebrabyte_hsMenuBuilder.ajaxUrl,
           type: 'POST',
           data: {
             action: 'zebrabyte_hs_save_menu_items',
-            nonce: skyhshosoMenuBuilder.nonce,
+            nonce: zebrabyte_hsMenuBuilder.nonce,
             menu_items: items
           },
           success: function (resp) {
             if (resp.success) {
-              $statusTop.text(skyhshosoMenuBuilder.i18n.saved).css('color', '#00a32a');
-              $statusBottom.text(skyhshosoMenuBuilder.i18n.saved).css('color', '#00a32a');
+              $statusTop.text(zebrabyte_hsMenuBuilder.i18n.saved).css('color', '#00a32a');
+              $statusBottom.text(zebrabyte_hsMenuBuilder.i18n.saved).css('color', '#00a32a');
               setTimeout(function () {
                 $statusTop.text('');
                 $statusBottom.text('');
               }, 3000);
             } else {
-              $statusTop.text(resp.data.message || skyhshosoMenuBuilder.i18n.error).css('color', '#d63638');
-              $statusBottom.text(resp.data.message || skyhshosoMenuBuilder.i18n.error).css('color', '#d63638');
+              $statusTop.text(resp.data.message || zebrabyte_hsMenuBuilder.i18n.error).css('color', '#d63638');
+              $statusBottom.text(resp.data.message || zebrabyte_hsMenuBuilder.i18n.error).css('color', '#d63638');
             }
           },
           error: function () {
-            $statusTop.text(skyhshosoMenuBuilder.i18n.error).css('color', '#d63638');
-            $statusBottom.text(skyhshosoMenuBuilder.i18n.error).css('color', '#d63638');
+            $statusTop.text(zebrabyte_hsMenuBuilder.i18n.error).css('color', '#d63638');
+            $statusBottom.text(zebrabyte_hsMenuBuilder.i18n.error).css('color', '#d63638');
           },
           complete: function () {
             $btn.prop('disabled', false).text('Save Menu');
@@ -178,11 +178,11 @@
         }
 
         $.ajax({
-          url: skyhshosoMenuBuilder.ajaxUrl,
+          url: zebrabyte_hsMenuBuilder.ajaxUrl,
           type: 'POST',
           data: {
             action: 'zebrabyte_hs_get_default_menu',
-            nonce: skyhshosoMenuBuilder.nonce
+            nonce: zebrabyte_hsMenuBuilder.nonce
           },
           success: function (resp) {
             if (resp.success) {
